@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b63">
+<title>Օգնիր ինձ 5.9 Modern</title>
+
+<style>
+:root{
+  --blue:#2563eb;
+  --navy:#102b63;
+  --ink:#17243b;
+  --muted:#718096;
+  --line:#e5eaf2;
+  --bg:#f4f7fc;
+  --white:#fff;
+  --green:#15966a;
+  --red:#dc3545;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+header{
+  background:linear-gradient(120deg,#102b63,#2563eb);
+  color:white;
+  padding:18px 16px 25px;
+}
+.top{
+  max-width:1050px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.brand{font-size:23px;font-weight:800}
+.brand small{display:block;font-size:12px;font-weight:400;opacity:.8;margin-top:4px}
+.container{max-width:1050px;margin:auto;padding:18px 14px}
+.hero{padding:24px 0 12px}
+.hero h1{font-size:29px;margin:0 0 10px}
+.hero p{line-height:1.6;color:#e4ecff;margin:0}
+button{
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  font-weight:700;
+  cursor:pointer;
+  font-size:14px;
+}
+button:disabled{cursor:not-allowed;opacity:.55}
+.primary{background:var(--blue);color:white}
+.light{background:white;color:var(--navy)}
+.outline{background:white;border:1px solid var(--line);color:var(--ink)}
+.danger{background:#fff0f0;color:var(--red)}
+.small{padding:8px 10px;font-size:12px}
+.account{font-size:12px;opacity:.9;margin-top:10px;overflow-wrap:anywhere}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:15px 0;
+}
+.stat,.panel,.ad,.authbox{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  box-shadow:0 3px 12px #14284b08;
+}
+.stat{padding:14px;text-align:center}
+.stat b{display:block;font-size:23px;color:var(--blue)}
+.stat span{font-size:12px;color:var(--muted)}
+.panel{padding:16px;margin:14px 0}
+.panel h2{font-size:18px;margin:0 0 14px}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #dce3ef;
+  border-radius:10px;
+  background:white;
+  font-size:15px;
+  margin:6px 0 12px;
+  color:var(--ink);
+}
+textarea{min-height:95px;resize:vertical}
+label{font-size:13px;font-weight:700}
+.filters{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.tabs{
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding:5px 0 12px;
+}
+.tab{white-space:nowrap;background:#e9eef8;color:#34435e}
+.tab.active{background:var(--navy);color:white}
+.ads{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:12px;
+}
+.ad{padding:15px;min-width:0}
+.ad h3{font-size:17px;margin:0 0 8px;overflow-wrap:anywhere}
+.ad p{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.meta{font-size:12px;color:var(--muted);margin:5px 0}
+.price{font-size:17px;color:var(--green);font-weight:800;margin:10px 0}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1}
+.badge{
+  display:inline-block;
+  background:#eaf1ff;
+  color:#2455b4;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.hidden{display:none!important}
+.modal{
+  position:fixed;inset:0;background:#07152dcc;
+  display:flex;align-items:center;justify-content:center;
+  padding:15px;z-index:10;
+}
+.authbox{width:100%;max-width:420px;padding:20px}
+.authbox h2{margin-top:0}
+.notice{font-size:12px;color:var(--muted);line-height:1.5}
+.request{
+  border:1px solid var(--line);
+  padding:12px;border-radius:11px;margin:9px 0;
+}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:520px){
+  .hero h1{font-size:24px}
+  .stats{gap:6px}
+  .stat{padding:10px 4px}
+  .stat b{font-size:20px}
+  .filters{grid-template-columns:1fr}
+  .top{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div class="brand">Օգնիր ինձ
+      <small>Օգնություն գտնելը՝ ավելի հեշտ</small>
+    </div>
+    <button class="light" id="authButton" onclick="openAuth()">Մուտք / Գրանցում</button>
+  </div>
+  <div class="container hero">
+    <h1>Գտիր ճիշտ օգնությունը։<br>Առաջարկիր քո ծառայությունը։</h1>
+    <p>Մի հարթակ՝ աշխատանքի, տեղափոխման և տան ծառայությունների հայտարարությունների համար։</p>
+    <div class="account" id="authStatus">Firebase-ը միանում է...</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="stats">
+    <div class="stat"><b id="totalAds">0</b><span>Հայտարարություն</span></div>
+    <div class="stat"><b id="totalCategories">4</b><span>Կատեգորիա</span></div>
+    <div class="stat"><b id="totalFavs">0</b><span>Ընտրված</span></div>
+  </div>
+
+  <section class="panel" id="adEditor">
+    <h2 id="formHeading">Հայտարարություն ավելացնել</h2>
+    <div id="loginHint" class="notice">Հայտարարություն տեղադրելու համար նախ մուտք գործիր քո հաշիվ։</div>
+    <form id="adForm">
+      <label>Հայտարարության վերնագիր</label>
+      <input id="adTitle" maxlength="100" required placeholder="Օրինակ՝ Փնտրում եմ սանտեխնիկ">
+
+      <label>Կատեգորիա</label>
+      <select id="adCategory" required>
+        <option value="Աշխատանք">Աշխատանք</option>
+        <option value="Վարորդ և բեռ">Վարորդ և բեռ</option>
+        <option value="Տան ծառայություններ">Տան ծառայություններ</option>
+        <option value="Այլ ծառայություններ">Այլ ծառայություններ</option>
+      </select>
+
+      <label>Քաղաք / բնակավայր</label>
+      <input id="adPlace" maxlength="70" required placeholder="Օրինակ՝ Երևան">
+
+      <label>Գին կամ աշխատավարձ</label>
+      <input id="adPrice" maxlength="50" placeholder="Օրինակ՝ Պայմանագրային">
+
+      <label>Նկարագրություն</label>
+      <textarea id="adDescription" maxlength="1500" required placeholder="Նկարագրիր առաջարկը կամ փնտրվող ծառայությունը..."></textarea>
+
+      <button class="primary" id="publishButton" type="submit" style="width:100%">Հրապարակել հայտարարությունը</button>
+      <button class="outline hidden" id="cancelEdit" type="button" style="width:100%;margin-top:8px" onclick="cancelEditing()">Չեղարկել խմբագրումը</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Գտիր անհրաժեշտ հայտարարությունը</h2>
+    <input id="searchInput" placeholder="Որոնել ըստ վերնագրի, վայրի կամ նկարագրության...">
+    <div class="filters">
+      <select id="categoryFilter">
+        <option value="">Բոլոր կատեգորիաները</option>
+        <option>Աշխատանք</option>
+        <option>Վարորդ և բեռ</option>
+        <option>Տան ծառայություններ</option>
+        <option>Այլ ծառայություններ</option>
+      </select>
+      <select id="placeFilter">
+        <option value="">Բոլոր բնակավայրերը</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="all">Բոլոր հայտարարությունները</button>
+    <button class="tab" data-tab="mine">Իմ հայտարարությունները</button>
+    <button class="tab" data-tab="favorites">Ընտրվածները</button>
+    <button class="tab" data-tab="requests">Կապի հարցումներ</button>
+  </div>
+
+  <section id="adsSection">
+    <div id="adsList" class="ads">
+      <div class="empty">Հայտարարությունները բեռնվում են...</div>
+    </div>
+  </section>
+
+  <section id="requestsSection" class="panel hidden">
+    <h2>Կապի հարցումներ</h2>
+    <p class="notice">Այստեղ կտեսնես քո հայտարարությունների վերաբերյալ ստացված հարցումները և քո ուղարկած հարցումները։</p>
+    <div id="requestsList"><div class="empty">Բեռնվում է...</div></div>
+  </section>
+
+</main>
+
+<footer>Օգնիր ինձ · 5.9 Modern · Հայաստանի հայտարարությունների հարթակ</footer>
+
+<div id="authModal" class="modal hidden">
+  <div class="authbox">
+    <h2 id="authTitle">Մուտք գործել</h2>
+    <label>Էլեկտրոնային փոստ</label>
+    <input id="emailInput" type="email" placeholder="example@gmail.com">
+    <label>Գաղտնաբառ</label>
+    <input id="passwordInput" type="password" placeholder="Գաղտնաբառ">
+    <button class="primary" id="authSubmit" onclick="submitAuth()" style="width:100%">Մուտք գործել</button>
+    <button class="outline" id="authSwitch" onclick="switchAuth()" style="width:100%;margin-top:8px">Ստեղծել նոր հաշիվ</button>
+    <button class="outline" onclick="closeAuth()" style="width:100%;margin-top:8px">Փակել</button>
+    <p class="notice" id="authMessage"></p>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {
+  getFirestore, collection, addDoc, doc, updateDoc,
+  deleteDoc, query, where, serverTimestamp, onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBqcJ_UStMuOyZxObysIExRmfAqtRFeJ6I",
+  authDomain: "ognir-indz-a10fd.firebaseapp.com",
+  projectId: "ognir-indz-a10fd",
+  storageBucket: "ognir-indz-a10fd.firebasestorage.app",
+  messagingSenderId: "970248217888",
+  appId: "1:970248217888:web:4923d88904422e10b76345",
+  measurementId: "G-GLWD0EG3C5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let allAds = [];
+let favorites = [];
+let activeTab = "all";
+let editingId = null;
+let authMode = "login";
+let adsUnsubscribe = null;
+let incomingUnsubscribe = null;
+let outgoingUnsubscribe = null;
+let incomingRequests = [];
+let outgoingRequests = [];
+
+const FAV_KEY = "ognir_indz_v5_favs";
+const $ = id => document.getElementById(id);
+
+function showMessage(message){
+  alert(message);
+}
+
+function favoriteKey(user){
+  return `${FAV_KEY}_${user?.uid || "guest"}`;
+}
+
+function loadFavorites(user){
+  try{
+    const stored = JSON.parse(localStorage.getItem(favoriteKey(user)) || "[]");
+    favorites = Array.isArray(stored) ? [...new Set(stored.map(String))] : [];
+  }catch(error){
+    favorites = [];
+  }
+  updateFavoriteCount();
+}
+
+function saveFavorites(){
+  favorites = [...new Set(favorites.map(String))];
+  try{
+    localStorage.setItem(favoriteKey(currentUser), JSON.stringify(favorites));
+  }catch(error){
+    console.warn("Ընտրվածները չեն պահպանվել", error);
+  }
+  updateFavoriteCount();
+}
+
+function updateFavoriteCount(){
+  $("totalFavs").textContent = favorites.length;
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+function dateText(value){
+  if(!value) return "Ամսաթիվը նշված չէ";
+  try{
+    const date = value.toDate ? value.toDate() : new Date(value);
+    return date.toLocaleDateString("hy-AM");
+  }catch(error){
+    return "";
+  }
+}
+
+function updateAuthUI(){
+  $("authStatus").textContent = currentUser
+    ? "Մուտք գործած է՝ " + currentUser.email
+    : "Մուտք գործած չես։ Կարող ես դիտել հայտարարությունները։";
+
+  $("authButton").textContent = currentUser ? "Դուրս գալ" : "Մուտք / Գրանցում";
+  $("authButton").onclick = currentUser ? logout : openAuth;
+  $("loginHint").classList.toggle("hidden", !!currentUser);
+  $("publishButton").disabled = !currentUser;
+  $("publishButton").style.opacity = currentUser ? "1" : ".55";
+}
+
+window.openAuth = function(){
+  authMode = "login";
+  updateAuthMode();
+  $("authMessage").textContent = "";
+  $("authModal").classList.remove("hidden");
+};
+
+window.closeAuth = function(){
+  $("authModal").classList.add("hidden");
+};
+
+function updateAuthMode(){
+  $("authTitle").textContent = authMode === "login" ? "Մուտք գործել" : "Գրանցվել";
+  $("authSubmit").textContent = authMode === "login" ? "Մուտք գործել" : "Գրանցվել";
+  $("authSwitch").textContent = authMode === "login" ? "Ստեղծել նոր հաշիվ" : "Արդեն ունեմ հաշիվ";
+}
+
+window.switchAuth = function(){
+  authMode = authMode === "login" ? "register" : "login";
+  updateAuthMode();
+  $("authMessage").textContent = "";
+};
+
+window.submitAuth = async function(){
+  const email = $("emailInput").value.trim();
+  const password = $("passwordInput").value;
+
+  if(!email || !password){
+    $("authMessage").textContent = "Լրացրու էլեկտրոնային փոստն ու գաղտնաբառը։";
+    return;
+  }
+
+  try{
+    $("authSubmit").disabled = true;
+    if(authMode === "login"){
+      await signInWithEmailAndPassword(auth,email,password);
+    }else{
+      await createUserWithEmailAndPassword(auth,email,password);
+    }
+    closeAuth();
+    $("passwordInput").value = "";
+  }catch(error){
+    $("authMessage").textContent = firebaseError(error);
+  }finally{
+    $("authSubmit").disabled = false;
+  }
+};
+
+function firebaseError(error){
+  const messages = {
+    "auth/invalid-email":"Էլեկտրոնային փոստի հասցեն սխալ է։",
+    "auth/user-not-found":"Այս հասցեով հաշիվ չի գտնվել։",
+    "auth/wrong-password":"Գաղտնաբառը սխալ է։",
+    "auth/invalid-credential":"Մուտքի տվյալները սխալ են։",
+    "auth/email-already-in-use":"Այս հասցեով հաշիվ արդեն կա։",
+    "auth/weak-password":"Գաղտնաբառը չափազանց կարճ է։",
+    "auth/too-many-requests":"Շատ փորձեր են կատարվել։ Փորձիր ավելի ուշ։",
+    "permission-denied":"Firebase-ի թույլտվությունը չի բավարարում այս գործողության համար։"
+  };
+  return messages[error.code] || "Սխալ՝ " + (error.message || "Անհայտ խնդիր");
+}
+
+async function logout(){
+  if(!confirm("Դուրս գա՞լ հաշվից։")) return;
+  try{
+    await signOut(auth);
+  }catch(error){
+    showMessage(firebaseError(error));
+  }
+}
+
+function startAdsListener(){
+  if(adsUnsubscribe) adsUnsubscribe();
+  adsUnsubscribe = onSnapshot(collection(db,"ads"), snapshot => {
+    allAds = snapshot.docs.map(item => ({id:item.id,...item.data()}));
+    allAds.sort((a,b)=>{
+      const da = a.createdAt?.seconds || 0;
+      const dbb = b.createdAt?.seconds || 0;
+      return dbb-da;
+    });
+    renderAds();
+    updatePlaces();
+  }, error => {
+    $("adsList").innerHTML = `<div class="empty">Հայտարարությունները չհաջողվեց բեռնել։ ${escapeHTML(firebaseError(error))}</div>`;
+  });
+}
+
+function updatePlaces(){
+  const select = $("placeFilter");
+  const old = select.value;
+  const places = [...new Set(allAds.map(ad => ad.place).filter(Boolean))].sort();
+  select.innerHTML = '<option value="">Բոլոր բնակավայրերը</option>';
+  places.forEach(place=>{
+    const option = document.createElement("option");
+    option.value = place;
+    option.textContent = place;
+    select.appendChild(option);
+  });
+  select.value = places.includes(old) ? old : "";
+}
+
+function filteredAds(){
+  const search = $("searchInput").value.trim().toLowerCase();
+  const category = $("categoryFilter").value;
+  const place = $("placeFilter").value;
+
+  return allAds.filter(ad=>{
+    const matchesSearch = !search ||
+      [ad.title,ad.description,ad.place,ad.category].join(" ").toLowerCase().includes(search);
+    const matchesCategory = !category || ad.category === category;
+    const matchesPlace = !place || ad.place === place;
+    let matchesTab = true;
+
+    if(activeTab === "mine") matchesTab = !!currentUser && ad.ownerId === currentUser.uid;
+    if(activeTab === "favorites") matchesTab = favorites.includes(ad.id);
+
+    return matchesSearch && matchesCategory && matchesPlace && matchesTab;
+  });
+}
+
+function renderAds(){
+  $("totalAds").textContent = allAds.length;
+  const ads = filteredAds();
+
+  if(activeTab === "requests"){
+    $("adsSection").classList.add("hidden");
+    $("requestsSection").classList.remove("hidden");
+    return;
+  }
+
+  $("adsSection").classList.remove("hidden");
+  $("requestsSection").classList.add("hidden");
+
+  if(!ads.length){
+    $("adsList").innerHTML = '<div class="empty">Այս բաժնում հայտարարություններ չկան։</div>';
+    return;
+  }
+
+  $("adsList").innerHTML = ads.map(ad=>{
+    const own = currentUser && ad.ownerId === currentUser.uid;
+    const favorite = favorites.includes(ad.id);
+
+    return `
+      <article class="ad">
+        <span class="badge">${escapeHTML(ad.category || "Այլ")}</span>
+        <h3>${escapeHTML(ad.title)}</h3>
+        <div class="meta">📍 ${escapeHTML(ad.place || "Վայրը նշված չէ")}</div>
+        <div class="meta">📅 ${dateText(ad.createdAt)}</div>
+        <div class="price">${escapeHTML(ad.price || "Գինը՝ պայմանագրային")}</div>
+        <p>${escapeHTML(ad.description)}</p>
+        <div class="meta">Հեղինակ՝ ${escapeHTML(ad.ownerEmail || "Օգտատեր")}</div>
+        <div class="actions">
+          <button class="outline small" onclick="toggleFavorite('${ad.id}')">${favorite ? "★ Ընտրված է" : "☆ Ընտրել"}</button>
+          ${own ? `
+            <button class="outline small" onclick="editAd('${ad.id}')">Խմբագրել</button>
+            <button class="danger small" onclick="removeAd('${ad.id}')">Ջնջել</button>
+          ` : `
+            <button class="primary small" onclick="contactOwner('${ad.id}')">Կապ հաստատել</button>
+          `}
+        </div>
+      </article>`;
+  }).join("");
+}
+
+window.toggleFavorite = function(id){
+  if(favorites.includes(id)){
+    favorites = favorites.filter(item=>item!==id);
+  }else{
+    favorites.push(id);
+  }
+  saveFavorites();
+  renderAds();
+};
+
+window.editAd = function(id){
+  if(!currentUser) return;
+  const ad = allAds.find(item=>item.id===id);
+  if(!ad || ad.ownerId !== currentUser.uid) return;
+
+  editingId = id;
+  $("adTitle").value = ad.title || "";
+  $("adCategory").value = ad.category || "Այլ ծառայություններ";
+  $("adPlace").value = ad.place || "";
+  $("adPrice").value = ad.price || "";
+  $("adDescription").value = ad.description || "";
+
+  $("formHeading").textContent = "Խմբագրել հայտարարությունը";
+  $("publishButton").textContent = "Պահպանել փոփոխությունները";
+  $("cancelEdit").classList.remove("hidden");
+
+  // Ուղղված է. էջը գնում է խմբագրման ձևի մոտ, ոչ թե ամենավերևը։
+  $("adEditor").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+};
+
+window.cancelEditing = function(){
+  editingId = null;
+  $("adForm").reset();
+  $("formHeading").textContent = "Հայտարարություն ավելացնել";
+  $("publishButton").textContent = "Հրապարակել հայտարարությունը";
+  $("cancelEdit").classList.add("hidden");
+};
+
+window.removeAd = async function(id){
+  if(!currentUser) return;
+  const ad = allAds.find(item=>item.id===id);
+  if(!ad || ad.ownerId !== currentUser.uid) return;
+  if(!confirm("Ջնջե՞լ այս հայտարարությունը։")) return;
+
+  try{
+    await deleteDoc(doc(db,"ads",id));
+  }catch(error){
+    showMessage(firebaseError(error));
+  }
+};
+
+$("adForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!currentUser){
+    openAuth();
+    return;
+  }
+
+  const data = {
+    title:$("adTitle").value.trim(),
+    category:$("adCategory").value,
+    place:$("adPlace").value.trim(),
+    price:$("adPrice").value.trim(),
+    description:$("adDescription").value.trim()
+  };
+
+  if(!data.title || !data.place || !data.description){
+    showMessage("Լրացրու պարտադիր դաշտերը։");
+    return;
+  }
+
+  try{
+    $("publishButton").disabled = true;
+
+    if(editingId){
+      const ad = allAds.find(item=>item.id===editingId);
+      if(!ad || ad.ownerId !== currentUser.uid) throw new Error("Դու չես կարող խմբագրել այս հայտարարությունը։");
+      await updateDoc(doc(db,"ads",editingId),data);
+      showMessage("Հայտարարությունը թարմացվեց։");
+    }else{
+      await addDoc(collection(db,"ads"),{
+        ...data,
+        ownerId:currentUser.uid,
+        ownerUid:currentUser.uid,
+        ownerEmail:currentUser.email || "",
+        status:"published",
+        createdAt:serverTimestamp()
+      });
+      showMessage("Հայտարարությունը հրապարակվեց։");
+    }
+
+    cancelEditing();
+    activeTab = "all";
+    setActiveTabButton();
+  }catch(error){
+    showMessage(firebaseError(error));
+  }finally{
+    $("publishButton").disabled = !currentUser;
+  }
+});
+
+window.contactOwner = async function(adId){
+  if(!currentUser){
+    showMessage("Կապ հաստատելու համար նախ մուտք գործիր։");
+    openAuth();
+    return;
+  }
+
+  const ad = allAds.find(item=>item.id===adId);
+  if(!ad) return;
+  if(ad.ownerId === currentUser.uid){
+    showMessage("Սա քո հայտարարությունն է։");
+    return;
+  }
+
+  const message = prompt("Գրիր հաղորդագրություն հայտարարության հեղինակին։");
+  if(!message || !message.trim()) return;
+
+  try{
+    await addDoc(collection(db,"contactRequests"),{
+      adId,
+      ownerUid:ad.ownerId,
+      requesterUid:currentUser.uid,
+      requesterEmail:currentUser.email || "",
+      message:message.trim(),
+      status:"new",
+      createdAt:serverTimestamp()
+    });
+    showMessage("Հարցումն ուղարկվեց։");
+  }catch(error){
+    showMessage("Հարցումը չհաջողվեց ուղարկել։ " + firebaseError(error));
+  }
+};
+
+function stopRequestListeners(){
+  if(incomingUnsubscribe) incomingUnsubscribe();
+  if(outgoingUnsubscribe) outgoingUnsubscribe();
+  incomingUnsubscribe = null;
+  outgoingUnsubscribe = null;
+}
+
+function startRequestListeners(){
+  stopRequestListeners();
+  incomingRequests = [];
+  outgoingRequests = [];
+
+  if(!currentUser){
+    renderRequests();
+    return;
+  }
+
+  const incomingQuery = query(
+    collection(db,"contactRequests"),
+    where("ownerUid","==",currentUser.uid)
+  );
+
+  const outgoingQuery = query(
+    collection(db,"contactRequests"),
+    where("requesterUid","==",currentUser.uid)
+  );
+
+  incomingUnsubscribe = onSnapshot(incomingQuery,snapshot=>{
+    incomingRequests = snapshot.docs.map(item=>({id:item.id,...item.data(),direction:"Ստացված"}));
+    renderRequests();
+  },error=>{
+    $("requestsList").innerHTML = `<div class="empty">Ստացված հարցումները հասանելի չեն։ ${escapeHTML(firebaseError(error))}</div>`;
+  });
+
+  outgoingUnsubscribe = onSnapshot(outgoingQuery,snapshot=>{
+    outgoingRequests = snapshot.docs.map(item=>({id:item.id,...item.data(),direction:"Ուղարկված"}));
+    renderRequests();
+  },error=>{
+    $("requestsList").innerHTML = `<div class="empty">Ուղարկված հարցումները հասանելի չեն։ ${escapeHTML(firebaseError(error))}</div>`;
+  });
+}
+
+function renderRequests(){
+  if(!currentUser){
+    $("requestsList").innerHTML = '<div class="empty">Հարցումները տեսնելու համար մուտք գործիր։</div>';
+    return;
+  }
+
+  const requests = [...incomingRequests,...outgoingRequests].sort((a,b)=>{
+    return (b.createdAt?.seconds || 0)-(a.createdAt?.seconds || 0);
+  });
+
+  if(!requests.length){
+    $("requestsList").innerHTML = '<div class="empty">Դեռ հարցումներ չկան։</div>';
+    return;
+  }
+
+  $("requestsList").innerHTML = requests.map(item=>`
+    <div class="request">
+      <span class="badge">${item.direction}</span>
+      <p>${escapeHTML(item.message)}</p>
+      <div class="meta">Ուղարկող՝ ${escapeHTML(item.requesterEmail || "Օգտատեր")}</div>
+      <div class="meta">Կարգավիճակ՝ ${escapeHTML(item.status || "new")}</div>
+      <div class="meta">${dateText(item.createdAt)}</div>
+    </div>
+  `).join("");
+}
+
+function setActiveTabButton(){
+  document.querySelectorAll(".tab").forEach(button=>{
+    button.classList.toggle("active",button.dataset.tab===activeTab);
+  });
+  renderAds();
+}
+
+document.querySelectorAll(".tab").forEach(button=>{
+  button.addEventListener("click",()=>{
+    activeTab = button.dataset.tab;
+    setActiveTabButton();
+    if(activeTab === "requests") renderRequests();
+  });
+});
+
+["searchInput","categoryFilter","placeFilter"].forEach(id=>{
+  $(id).addEventListener(id==="searchInput" ? "input" : "change",renderAds);
+});
+
+onAuthStateChanged(auth,user=>{
+  currentUser = user;
+  loadFavorites(user);
+  updateAuthUI();
+  startAdsListener();
+  startRequestListeners();
+  renderAds();
+});
+
+</script>
+</body>
+</html>
