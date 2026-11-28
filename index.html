@@ -1,263 +1,175 @@
-
 <!DOCTYPE html>
 <html lang="hy">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b63">
-<title>Օգնիր ինձ 5.14 Modern</title>
+<meta name="description" content="Օգնիր ինձ՝ Հայաստանի հայտարարությունների, աշխատանքի և ծառայությունների հարթակ։">
+<title>Օգնիր ինձ 5.18 Modern — ամբողջական տարբերակ</title>
 <style>
-:root{--blue:#2563eb;--navy:#102b63;--ink:#17243b;--muted:#718096;--line:#e5eaf2;--bg:#f4f7fc;--green:#15966a;--red:#dc3545}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(120deg,#102b63,#2563eb);color:#fff;padding:16px 14px 26px}
-.top,.container{max-width:1100px;margin:auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-size:23px;font-weight:800}
-.brand small{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:4px}
-.container{padding:18px 14px}
-.hero{padding:28px 0 10px}
-.hero h1{font-size:30px;line-height:1.2;margin:0 0 10px}
-.hero p{line-height:1.6;color:#e4ecff;margin:0}
-button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;font-size:14px}
-button:disabled{opacity:.55;cursor:not-allowed}
-.primary{background:var(--blue);color:white}
-.light{background:white;color:var(--navy)}
-.outline{background:white;border:1px solid var(--line);color:var(--ink)}
-.danger{background:#fff0f0;color:var(--red)}
-.small{padding:8px 10px;font-size:12px}
-.account{font-size:12px;opacity:.9;margin-top:10px;overflow-wrap:anywhere}
-.profile-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.profile-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#e7eefb}
-.profile-name{font-size:12px;max-width:130px;overflow-wrap:anywhere}
-.message-button{position:relative}
-.message-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;border-radius:20px;background:#dc3545;color:#fff;font-size:11px;margin-left:4px;padding:0 5px}
-.password-row{display:flex;gap:7px;align-items:center}
-.password-row input{flex:1;min-width:0}
-.password-row button{margin-top:-6px;margin-bottom:6px;white-space:nowrap}
-.image-modal{position:fixed;inset:0;background:#020817f2;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px}
-.image-modal img{max-width:96vw;max-height:88vh;object-fit:contain;border-radius:8px}
-.image-modal-close{position:absolute;top:12px;right:14px;background:#fff;color:#111;width:42px;height:42px;border-radius:50%;font-size:28px;padding:0}
-.profile-upload{display:flex;align-items:center;gap:10px;margin:12px 0}
-.panel,.stat,.ad,.authbox{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #14284b08}
-.panel{padding:16px;margin:14px 0}
-.panel h2{font-size:19px;margin:0 0 14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
-.stat{padding:14px;text-align:center}
-.stat b{display:block;font-size:23px;color:var(--blue)}
-.stat span{font-size:12px;color:var(--muted)}
-input,select,textarea{width:100%;padding:12px;border:1px solid #dce3ef;border-radius:10px;background:#fff;font-size:15px;margin:6px 0 12px;color:var(--ink)}
-textarea{min-height:95px;resize:vertical}
-label{font-size:13px;font-weight:700;display:block}
-.notice{font-size:12px;color:var(--muted);line-height:1.55}
-.hidden{display:none!important}
-.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.category-card{position:relative;min-height:150px;border-radius:15px;overflow:hidden;background:#dce7fa;cursor:pointer;border:2px solid transparent;color:white;text-align:left;padding:0}
-.category-card.active{border-color:#f2c14e;box-shadow:0 0 0 2px #f2c14e55}
-.category-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s}
-.category-card:hover img{transform:scale(1.04)}
-.category-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06152ddd,transparent 75%)}
-.category-card span{position:absolute;z-index:1;left:12px;right:10px;bottom:12px;font-size:15px;font-weight:800;text-shadow:0 1px 3px #000}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px}
-.tab{white-space:nowrap;background:#e9eef8;color:#34435e}
-.tab.active{background:var(--navy);color:white}
-.ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px}
-.ad{padding:13px;min-width:0;overflow:hidden}
-.ad h3{font-size:17px;margin:9px 0 8px;overflow-wrap:anywhere}
-.ad p{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
-.badge{display:inline-block;background:#eaf1ff;color:#2455b4;padding:5px 9px;border-radius:20px;font-size:11px}
-.meta{font-size:12px;color:var(--muted);margin:5px 0}
-.price{font-size:17px;color:var(--green);font-weight:800;margin:10px 0}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.actions button{flex:1}
-.ad-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:-13px -13px 12px}
-.ad-gallery img{width:100%;height:105px;object-fit:cover;background:#eef2f8;cursor:pointer}
-.ad-gallery img:first-child:nth-last-child(1){grid-column:1/-1;height:190px}
-.ad-gallery img:first-child:nth-last-child(2),.ad-gallery img:first-child:nth-last-child(2)~img{height:135px}
-.upload-box{border:1.5px dashed #9bb3d9;border-radius:12px;padding:14px;background:#f8faff;margin:7px 0 12px}
-.preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
-.preview-item{position:relative}
-.preview-item img{width:100%;height:85px;object-fit:cover;border-radius:9px}
-.preview-item button{position:absolute;right:3px;top:3px;padding:4px 7px;border-radius:50%;background:#17243bdc;color:white}
-.modal{position:fixed;inset:0;background:#07152dcc;display:flex;align-items:center;justify-content:center;padding:15px;z-index:10}
-.authbox{width:100%;max-width:420px;padding:20px}
-.authbox h2{margin-top:0}
-.premium-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.premium-card{border:1px solid #ead9a8;background:#fffdf6;border-radius:14px;padding:16px}
-.premium-price{font-size:25px;font-weight:800;color:#9a6b13;margin:10px 0}
-.premium-card h3{margin:0}
-.premium-card button{width:100%;margin-top:10px}
-.premium-status{padding:12px;border-radius:10px;background:#f3f6fc;margin-bottom:14px;font-size:13px;line-height:1.5}
-.request{border:1px solid var(--line);padding:12px;border-radius:11px;margin:9px 0}
-.empty{text-align:center;padding:25px;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-@media(max-width:520px){
- .hero h1{font-size:25px}
- .stats{gap:6px}
- .stat{padding:10px 4px}
- .stat b{font-size:20px}
- .filters{grid-template-columns:1fr}
- .top{align-items:flex-start}
- .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .category-card{min-height:130px}
- .preview-grid{grid-template-columns:repeat(3,1fr)}
-}
+:root{--navy:#102b63;--blue:#2563eb;--sky:#eaf2ff;--ink:#17233d;--muted:#68758d;--line:#e5eaf3;--bg:#f4f7fc;--white:#fff;--green:#159b68;--red:#d94747;--shadow:0 12px 34px rgba(24,52,103,.09);--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eaf1fb url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85") center/cover fixed;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;position:relative}body:before{content:"";position:fixed;inset:0;background:linear-gradient(135deg,rgba(239,245,255,.88),rgba(224,235,252,.78));z-index:-1;pointer-events:none}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit}.hidden{display:none!important}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}
+header{background:linear-gradient(110deg,rgba(8,29,72,.94),rgba(22,70,145,.82)),url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1800&q=88") center/cover;color:#fff;padding:18px 0 30px;border-radius:0 0 28px 28px;box-shadow:0 14px 38px rgba(12,39,88,.2)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:22px}.brandmark{width:44px;height:44px;border-radius:15px;background:#ffffff22;display:grid;place-items:center;font-size:24px;border:1px solid #ffffff40}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.top-actions button{background:#ffffff1c;color:white;border:1px solid #ffffff40;padding:9px 13px;border-radius:12px;font-weight:650}
+.hero{padding:30px 0 14px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:26px;max-width:none}.hero-copy{max-width:620px}.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0 0 13px;letter-spacing:-.6px}.hero p{color:#e0eaff;line-height:1.7;margin:0;font-size:15px;max-width:540px}.hero-visual{height:270px;position:relative;border-radius:25px;overflow:hidden;border:1px solid #ffffff55;box-shadow:0 18px 45px #061b4938;background:linear-gradient(135deg,#3b82f6,#0d2860)}.hero-visual img{width:100%;height:100%;object-fit:cover;display:block}.hero-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#102b6340,transparent 65%),linear-gradient(0deg,#071b4a55,transparent 55%)}.hero-stamp{position:absolute;z-index:2;left:16px;bottom:16px;background:#fff;color:#17366e;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:850;box-shadow:0 8px 22px #00133b30}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
+.btn{padding:13px 18px;border-radius:14px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s;min-height:46px}.btn:active{transform:scale(.98)}.btn-primary{background:var(--blue);color:#fff;box-shadow:0 7px 18px #2563eb35}.btn-white{background:#fff;color:var(--navy)}.btn-soft{background:var(--sky);color:#19458f}.btn-outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-danger{background:#fff0f0;color:var(--red)}.btn-small{padding:8px 11px;min-height:36px;border-radius:10px;font-size:13px}
+main{padding:22px 0 48px}.card{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);border-radius:var(--radius);box-shadow:0 14px 38px rgba(24,52,103,.12);padding:18px;margin-bottom:17px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}.section-title h2{font-size:19px;margin:0}.muted{color:var(--muted)}.small{font-size:13px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.stat{background:#ffffff1c;border:1px solid #ffffff35;padding:8px 12px;border-radius:12px;font-size:13px;color:#eef4ff}
+.main-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;margin:18px 0}.action-card{border-radius:18px;padding:18px;text-align:left;min-height:94px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--shadow)}.action-card.add{background:#fff;color:var(--navy);border:1px solid var(--line)}.action-card.list{background:linear-gradient(120deg,#2463d5,#16428f);color:#fff}.action-title{font-size:17px;font-weight:850}.action-sub{font-size:12px;opacity:.76;margin-top:4px}.count-pill{background:#fff;color:#17469a;border-radius:999px;min-width:38px;height:38px;padding:0 10px;display:grid;place-items:center;font-weight:900;font-size:15px}
+.grid-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cat{background:#f7f9fe;border:1px solid var(--line);border-radius:15px;padding:13px 8px;text-align:center;color:var(--ink);font-weight:700;font-size:13px}.cat span{display:block;font-size:25px;margin-bottom:6px}
+/* 5.16 Modern — ընդլայնված լուսանկարային դիզայն */
+.grid-cats .cat-photo{position:relative;min-height:145px;padding:0;overflow:hidden;text-align:left;color:#fff;background:#1d3768;border:1px solid #dbe4f2;border-radius:16px;isolation:isolate}
+.grid-cats .cat-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .25s ease}
+.grid-cats .cat-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,17,43,.88),rgba(5,17,43,.02) 78%);z-index:-1}
+.grid-cats .cat-photo span{position:absolute;left:12px;right:10px;bottom:12px;margin:0;font-size:14px;line-height:1.25;font-weight:850;text-shadow:0 1px 3px #0008}
+.grid-cats .cat-photo:active img{transform:scale(1.04)}
+.grid-cats .cat-photo img{transition:transform .35s ease,filter .35s ease}
+.grid-cats .cat-photo:hover img{transform:scale(1.07);filter:saturate(1.12)}
+.grid-cats .cat-photo .cat-icon{position:absolute;right:11px;top:10px;width:35px;height:35px;border-radius:12px;background:#ffffffdf;color:#163b7c;display:grid;place-items:center;font-size:18px;text-shadow:none;box-shadow:0 4px 12px #00143a30}
+.photo-note{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:linear-gradient(110deg,#edf4ff,#f8fbff);border:1px solid #dce8fa;margin-top:14px;color:#27436f;font-size:13px;line-height:1.55}.photo-note strong{display:block;font-size:14px;color:#17366e}.photo-note .note-icon{font-size:25px;flex:0 0 auto}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:9px;margin-bottom:13px}.field{width:100%;padding:12px 13px;border:1px solid #dce3ef;border-radius:12px;background:#fff;color:var(--ink);outline:none}.field:focus{border-color:#6a9af0;box-shadow:0 0 0 3px #2563eb18}textarea.field{min-height:105px;resize:vertical}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.tab{white-space:nowrap;padding:9px 13px;border-radius:999px;background:#f0f3f9;color:#53617a;font-weight:700;font-size:13px}.tab.active{background:#173f88;color:#fff}
+.ads-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ad-card{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#fff;transition:.18s;cursor:pointer}.ad-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.ad-img{height:170px;background:#edf2fa;position:relative;overflow:hidden}.ad-img img{width:100%;height:100%;object-fit:cover}.no-img{height:100%;display:grid;place-items:center;color:#93a1b8;font-size:40px}.fav{position:absolute;right:10px;top:10px;background:#fff;color:#d34b69;border-radius:50%;width:36px;height:36px;font-size:19px;box-shadow:0 3px 10px #0002}.ad-body{padding:13px}.ad-title{font-weight:800;font-size:16px;line-height:1.35;margin-bottom:8px}.price{font-weight:900;color:#1453b6;font-size:18px}.ad-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-top:10px;flex-wrap:wrap}.empty{padding:28px;text-align:center;color:var(--muted);background:#f8faff;border:1px dashed #d7dfec;border-radius:15px}
+.page-head{display:flex;align-items:center;gap:12px;margin-bottom:15px}.page-head h2{margin:0;font-size:21px}.detail-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.detail-main-image{width:100%;height:320px;object-fit:cover;border-radius:16px;background:#edf2fa}.thumbs{display:flex;gap:8px;overflow:auto;margin-top:9px}.thumbs img{width:72px;height:62px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent}.thumbs img.selected{border-color:var(--blue)}.detail-price{font-size:27px;font-weight:900;color:#1554b8}.detail-text{white-space:pre-wrap;line-height:1.7;color:#46536a}.detail-info{background:#f7f9fd;border-radius:15px;padding:14px;margin:12px 0}.detail-info p{margin:7px 0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .full{grid-column:1/-1}.label{font-size:13px;font-weight:750;display:block;margin:0 0 6px}.file-note{font-size:12px;color:var(--muted);margin-top:5px}.preview-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.preview-row img{width:75px;height:70px;object-fit:cover;border-radius:10px}
+.auth-row{display:flex;gap:9px;flex-wrap:wrap}.message-item{border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0;background:#fff}.message-item.unread{border-left:4px solid var(--blue);background:#f7faff}.message-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#eaf2ff;color:#194d9e;font-size:11px;font-weight:800}.badge.unread{background:#fff0d9;color:#965b00}
+footer{text-align:center;color:#8390a5;font-size:12px;padding:10px 0 28px}
+.modal-back{position:fixed;inset:0;background:#0b1838a8;z-index:20;display:grid;place-items:center;padding:16px}.modal{background:rgba(255,255,255,.98);backdrop-filter:blur(14px);border-radius:20px;padding:20px;width:min(440px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 70px #0003}.modal h3{margin:0 0 14px}.modal .field{margin-bottom:10px}.close-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14264a;color:#fff;padding:12px 17px;border-radius:12px;z-index:50;box-shadow:var(--shadow);max-width:90%;text-align:center}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:18px}.hero-visual{height:220px}.ads-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-layout{grid-template-columns:1fr}.detail-main-image{height:270px}}
+@media(max-width:560px){.wrap{width:min(100% - 20px,1120px)}header{padding-top:13px}.brand{font-size:19px}.hero{padding-top:22px;gap:15px}.hero-visual{height:185px;border-radius:19px}.hero-stamp{left:10px;bottom:10px;padding:8px 11px;font-size:12px}.main-actions{grid-template-columns:1fr}.action-card{min-height:80px}.grid-cats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.ads-grid{grid-template-columns:1fr 1fr;gap:9px}.ad-img{height:130px}.ad-body{padding:10px}.ad-title{font-size:14px}.price{font-size:16px}.card{padding:14px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.detail-main-image{height:230px}}
 </style>
 </head>
 <body>
 <header>
- <div class="top">
-  <div class="brand">Օգնիր ինձ<small>Օգնություն գտնելը՝ ավելի հեշտ</small></div>
-  <div class="profile-tools">
-   <img id="profileAvatar" class="profile-avatar hidden" alt="Պրոֆիլի նկար">
-   <span id="profileName" class="profile-name hidden"></span>
-   <label class="light small" id="profileUploadLabel" style="cursor:pointer">📷 Նկար
-    <input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-   </label>
-   <button class="light" id="authButton" onclick="openAuth()">Մուտք / Գրանցում</button>
+ <div class="wrap">
+  <div class="topbar">
+   <div class="brand"><div class="brandmark">🤝</div><span>Օգնիր ինձ</span></div>
+   <div class="top-actions">
+    <button id="authTopBtn" onclick="openAuth()">Մուտք / Գրանցում</button>
+    <button id="profileTopBtn" class="hidden" onclick="openProfile()">👤 Պրոֆիլ</button>
+    <button id="messagesTopBtn" class="hidden" onclick="openMessages()">✉ Հաղորդագրություններ <span id="unreadTop">0</span></button>
+    <button id="logoutTopBtn" class="hidden" onclick="logout()">Դուրս գալ</button>
+   </div>
   </div>
- </div>
- <div class="container hero">
-  <h1>Գտիր ճիշտ օգնությունը։<br>Առաջարկիր քո ծառայությունը։</h1>
-  <p>Հայաստանի հայտարարությունների հարթակ՝ տների, մեքենաների, աշխատանքի և ծառայությունների համար։</p>
-  <div class="account" id="authStatus">Firebase-ը միանում է...</div>
+  <div class="hero hidden" id="heroArchive">
+   <div class="hero-copy">
+    <div class="stats"><span class="stat">🇦🇲 Հայաստանի հայտարարությունների հարթակ</span><span class="stat">Աշխատանք • Ծառայություններ • Օգնություն</span></div>
+    <h1>Գտիր ճիշտ օգնությունը։<br>Առաջարկիր քո ծառայությունը։</h1>
+    <p>Միացրու մարդկանց, գտիր աշխատանք, առաջարկիր ծառայություն կամ օգնություն ստացիր՝ մեկ հարմար հարթակում։</p>
+    <div class="hero-actions"><button class="btn btn-white" onclick="toggleAdsList()">Դիտել հայտարարությունները&nbsp; →</button><button class="btn" style="background:#ffffff20;color:#fff;border:1px solid #ffffff65" onclick="openAddPage()">＋ Ավելացնել հայտարարություն</button></div>
+   </div>
+   <div class="hero-visual"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=88" alt="Մարդիկ միասին աշխատում և օգնում են իրար" onerror="this.style.display='none'"><div class="hero-stamp">🤝 Միասին՝ ավելի հեշտ</div></div>
+  </div>
  </div>
 </header>
-
-<main class="container">
- <div class="stats">
-  <div class="stat"><b id="totalAds">0</b><span>Հայտարարություն</span></div>
-  <div class="stat"><b>6</b><span>Հիմնական բաժին</span></div>
-  <div class="stat"><b id="totalFavs">0</b><span>Ընտրված</span></div>
- </div>
-
- <section class="panel">
-  <h2>Ընտրիր բաժինը</h2>
-  <div class="category-grid" id="categoryGrid">
-   <button class="category-card" data-category="Տներ և անշարժ գույք"><img alt="Տներ" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80"><span>Տներ և անշարժ գույք</span></button>
-   <button class="category-card" data-category="Վարորդ և բեռնափոխադրում"><img alt="Բեռնատար" src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=700&q=80"><span>Վարորդ և բեռնափոխադրում</span></button>
-   <button class="category-card" data-category="Մեքենաների վաճառք"><img alt="Մեքենա" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80"><span>Մեքենաների վաճառք</span></button>
-   <button class="category-card" data-category="Տան վերանորոգում և վարպետներ"><img alt="Վերանորոգում" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80"><span>Տան վերանորոգում և վարպետներ</span></button>
-   <button class="category-card" data-category="Աշխատանք"><img alt="Աշխատանք" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=80"><span>Աշխատանք</span></button>
-   <button class="category-card" data-category="Այլ ծառայություններ"><img alt="Ծառայություններ" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=80"><span>Այլ ծառայություններ</span></button>
+<main class="wrap">
+ <section id="homePage">
+  <div class="main-actions">
+   <button class="action-card add" onclick="openAddPage()"><span><span class="action-title">＋ Ավելացնել հայտարարություն</span><span class="action-sub">Տեղադրիր քո առաջարկը մի քանի քայլով</span></span><span style="font-size:28px">📝</span></button>
+   <button class="action-card list" onclick="toggleAdsList()"><span><span class="action-title" id="adsButtonTitle">Հայտարարություններ</span><span class="action-sub">Դիտիր բոլոր հրապարակված հայտարարությունները</span></span><span class="count-pill" id="publishedCount">0</span></button>
   </div>
-  <button class="outline small" id="clearCategory" style="margin-top:12px">Ցուցադրել բոլոր բաժինները</button>
- </section>
-
- <section class="panel">
-  <h2>⭐ Premium անդամակցություն</h2>
-  <div class="premium-status">Premium վճարային համակարգը դեռ միացված չէ։ Գները ցուցադրվում են միայն որպես առաջարկ։</div>
-  <div class="premium-grid">
-   <div class="premium-card"><h3>Premium ամսական</h3><div class="premium-price">990 ֏</div><p class="notice">Ամսական անդամակցության առաջարկ։</p><button class="primary" onclick="premiumUnavailable()">Ընտրել ամսականը</button></div>
-   <div class="premium-card"><h3>Premium մշտական</h3><div class="premium-price">2,990 ֏</div><p class="notice">Մշտական անդամակցության առաջարկ։</p><button class="primary" onclick="premiumUnavailable()">Ընտրել մշտականը</button></div>
-  </div>
- </section>
-
- <section class="panel" id="adEditor">
-  <h2 id="formHeading">Հայտարարություն ավելացնել</h2>
-  <div id="loginHint" class="notice">Հայտարարություն տեղադրելու համար նախ մուտք գործիր քո հաշիվ։</div>
-  <form id="adForm">
-   <label>Հայտարարության վերնագիր</label>
-   <input id="adTitle" maxlength="100" required placeholder="Օրինակ՝ Վաճառվում է 3 սենյականոց բնակարան">
-   <label>Բաժին</label>
-   <select id="adCategory" required>
-    <option>Տներ և անշարժ գույք</option>
-    <option>Վարորդ և բեռնափոխադրում</option>
-    <option>Մեքենաների վաճառք</option>
-    <option>Տան վերանորոգում և վարպետներ</option>
-    <option>Աշխատանք</option>
-    <option>Այլ ծառայություններ</option>
-   </select>
-   <label>Քաղաք / բնակավայր</label>
-   <input id="adPlace" maxlength="70" required placeholder="Օրինակ՝ Երևան">
-   <label>Հեռախոսահամար (ըստ ցանկության)</label>
-   <input id="adPhone" type="tel" maxlength="30" placeholder="Օրինակ՝ +374 XX XXX XXX">
-   <p class="notice">Հեռախոսահամարը կարող է տեսանելի լինել կայքի այցելուներին։ Հրապարակիր միայն այն համարը, որի օգտագործման թույլտվությունն ունես։</p>
-   <label>Գին կամ աշխատավարձ</label>
-   <input id="adPrice" maxlength="50" placeholder="Օրինակ՝ 85,000 ԱՄՆ դոլար կամ պայմանագրային">
-   <label>Նկարագրություն</label>
-   <textarea id="adDescription" maxlength="1500" required placeholder="Նկարագրիր առաջարկը կամ փնտրվող ծառայությունը..."></textarea>
-   <label>Նկարներ (առավելագույնը՝ 10)</label>
-   <div class="upload-box">
-    <input id="adImages" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-    <div class="notice">Ընտրիր նկարները հեռախոսի պատկերասրահից։ Յուրաքանչյուր նկարը՝ առավելագույնը 5 ՄԲ։</div>
-    <div id="imagePreview" class="preview-grid"></div>
+  <section class="card">
+   <div class="section-title"><h2>Ուսումնասիրիր բաժինները</h2><span class="small muted">Ընտրիր կատեգորիան</span></div>
+   <div class="grid-cats">
+    <button class="cat cat-photo" onclick="chooseCategory('Աշխատանք')" aria-label="Աշխատանք բաժին"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=85" alt="Աշխատանքային թիմ" onerror="this.style.display='none'"><span>Աշխատանք</span><i class="cat-icon">💼</i></button>
+    <button class="cat cat-photo" onclick="chooseCategory('Վարորդ և բեռ')" aria-label="Վարորդ և բեռ բաժին"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=85" alt="Բեռնափոխադրում" onerror="this.style.display='none'"><span>Վարորդ և բեռ</span><i class="cat-icon">🚚</i></button>
+    <button class="cat cat-photo" onclick="chooseCategory('Տան ծառայություններ')" aria-label="Տան ծառայություններ բաժին"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=85" alt="Տան վերանորոգման աշխատանքներ" onerror="this.style.display='none'"><span>Տան ծառայություններ</span><i class="cat-icon">🛠️</i></button>
+    <button class="cat cat-photo" onclick="chooseCategory('Այլ ծառայություններ')" aria-label="Այլ ծառայություններ բաժին"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=85" alt="Ծառայությունների աշխատանքային տարածք" onerror="this.style.display='none'"><span>Այլ ծառայություններ</span><i class="cat-icon">✨</i></button>
    </div>
-   <button class="primary" id="publishButton" type="submit" style="width:100%">Հրապարակել հայտարարությունը</button>
-   <button class="outline hidden" id="cancelEdit" type="button" style="width:100%;margin-top:8px" onclick="cancelEditing()">Չեղարկել խմբագրումը</button>
-   <div id="uploadStatus" class="notice" style="margin-top:8px"></div>
-  </form>
+   <div class="photo-note"><span class="note-icon">📸</span><div><strong>Քո հայտարարությունը՝ նկարներով</strong>Ավելացրու մինչև 10 լուսանկար, որպեսզի մարդիկ ավելի լավ տեսնեն քո առաջարկը։</div></div>
+  </section>
+  <section class="card">
+   <div class="section-title"><h2>Premium հնարավորություններ</h2><span class="badge">Առաջարկվող</span></div>
+   <p class="muted small">Premium փաթեթների գները ցուցադրվում են որպես առաջարկ։ Այս տարբերակում առցանց վճարումներ միացված չեն։</p>
+   <div class="grid-cats">
+    <div class="cat"><span>⭐</span>Անվճար<br><b>0 ֏</b></div>
+    <div class="cat"><span>🚀</span>Premium ամսական<br><b>990 ֏</b></div>
+    <div class="cat"><span>👑</span>Premium մշտական<br><b>2,990 ֏</b></div>
+    <div class="cat"><span>📣</span>Ավելի տեսանելի<br><b>Շուտով</b></div>
+   </div>
+  </section>
+  <section id="adsSection" class="card hidden">
+   <div class="section-title"><h2>Հայտարարությունների ցանկ</h2><button class="btn btn-outline btn-small" onclick="toggleAdsList()">Թաքցնել ✕</button></div>
+   <div class="filters">
+    <input id="searchInput" class="field" placeholder="🔎 Որոնել հայտարարություն..." oninput="renderAds()">
+    <select id="categoryFilter" class="field" onchange="renderAds()"><option value="">Բոլոր բաժինները</option><option>Աշխատանք</option><option>Վարորդ և բեռ</option><option>Տան ծառայություններ</option><option>Տան վերանորոգում և վարպետներ</option><option>Այլ ծառայություններ</option></select>
+    <select id="placeFilter" class="field" onchange="renderAds()"><option value="">Բոլոր վայրերը</option></select>
+   </div>
+   <div class="tabs">
+    <button class="tab active" data-tab="all" onclick="setTab('all')">Բոլորը</button>
+    <button class="tab" data-tab="mine" onclick="setTab('mine')">Իմ հայտարարությունները</button>
+    <button class="tab" data-tab="favorites" onclick="setTab('favorites')">Ընտրվածները ♡</button>
+   </div>
+   <div id="adsGrid" class="ads-grid"></div>
+  </section>
  </section>
 
- <section class="panel">
-  <h2>Գտիր անհրաժեշտ հայտարարությունը</h2>
-  <input id="searchInput" placeholder="Որոնել ըստ վերնագրի, վայրի կամ նկարագրության...">
-  <div class="filters">
-   <select id="categoryFilter">
-    <option value="">Բոլոր բաժինները</option>
-    <option>Տներ և անշարժ գույք</option>
-    <option>Վարորդ և բեռնափոխադրում</option>
-    <option>Մեքենաների վաճառք</option>
-    <option>Տան վերանորոգում և վարպետներ</option>
-    <option>Աշխատանք</option>
-    <option>Այլ ծառայություններ</option>
-   </select>
-   <select id="placeFilter"><option value="">Բոլոր բնակավայրերը</option></select>
+ <section id="detailPage" class="hidden">
+  <div class="page-head"><button class="btn btn-outline btn-small" onclick="backToHome()">← Հետ</button><h2>Հայտարարության մանրամասներ</h2></div>
+  <div class="card" id="detailContent"></div>
+ </section>
+
+ <section id="addPage" class="hidden">
+  <div class="page-head"><button class="btn btn-outline btn-small" onclick="backToHome()">← Հետ</button><h2 id="formHeading">Ավելացնել հայտարարություն</h2></div>
+  <div class="card">
+   <form id="adForm" onsubmit="saveAd(event)">
+    <div class="form-grid">
+     <div class="full"><label class="label" for="adTitle">Վերնագիր *</label><input id="adTitle" class="field" required maxlength="100" placeholder="Օրինակ՝ Փնտրում եմ սանտեխնիկ"></div>
+     <div><label class="label" for="adCategory">Կատեգորիա *</label><select id="adCategory" class="field" required><option value="">Ընտրել</option><option>Աշխատանք</option><option>Վարորդ և բեռ</option><option>Տան ծառայություններ</option><option>Տան վերանորոգում և վարպետներ</option><option>Այլ ծառայություններ</option></select></div>
+     <div><label class="label" for="adPlace">Վայր *</label><input id="adPlace" class="field" required placeholder="Երևան, Աբովյան..."></div>
+     <div><label class="label" for="adPrice">Գին</label><input id="adPrice" class="field" placeholder="Օրինակ՝ 15 000 ֏"></div>
+     <div><label class="label" for="adPhone">Հեռախոսահամար</label><input id="adPhone" class="field" inputmode="tel" placeholder="+374 ..."></div>
+     <div class="full"><label class="label" for="adDescription">Նկարագրություն *</label><textarea id="adDescription" class="field" required maxlength="3000" placeholder="Մանրամասն նկարագրիր առաջարկը..."></textarea></div>
+     <div class="full"><label class="label" for="adImages">Նկարներ (մինչև 10 հատ)</label><input id="adImages" class="field" type="file" accept="image/*" multiple><div class="file-note">Յուրաքանչյուր նկար՝ առավելագույնը 5 ՄԲ։ Նկարները վերբեռնվում են Cloudinary ծառայությամբ։</div><div id="imagePreview" class="preview-row"></div></div>
+    </div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:17px"><button class="btn btn-primary" id="saveAdBtn" type="submit">Հրապարակել</button><button class="btn btn-outline" type="button" onclick="backToHome()">Չեղարկել</button></div>
+   </form>
   </div>
  </section>
 
- <div class="tabs">
-  <button class="tab active" data-tab="all">Բոլոր հայտարարությունները</button>
-  <button class="tab" data-tab="mine">Իմ հայտարարությունները</button>
-  <button class="tab" data-tab="favorites">Ընտրվածները</button>
-  <button class="tab message-button" data-tab="requests">✉ Հաղորդագրություններ <span id="messageCount" class="message-count">0</span></button>
- </div>
- <section id="adsSection">
-  <div id="adsList" class="ads"><div class="empty">Հայտարարությունները բեռնվում են...</div></div>
+ <section id="messagesPage" class="hidden">
+  <div class="page-head"><button class="btn btn-outline btn-small" onclick="backToHome()">← Հետ</button><h2>Հաղորդագրություններ</h2></div>
+  <div class="card">
+   <div class="tabs"><button class="tab active" id="incomingTab" onclick="showMessageTab('incoming')">Ստացված</button><button class="tab" id="outgoingTab" onclick="showMessageTab('outgoing')">Ուղարկված</button></div>
+   <div id="messagesList"></div>
+  </div>
  </section>
- <section id="requestsSection" class="panel hidden">
-  <h2>Կապի հարցումներ</h2>
-  <p class="notice">Այստեղ կտեսնես քո հայտարարությունների վերաբերյալ ստացված և քո ուղարկած հարցումները։</p>
-  <div id="requestsList"><div class="empty">Բեռնվում է...</div></div>
+
+ <section id="profilePage" class="hidden">
+  <div class="page-head"><button class="btn btn-outline btn-small" onclick="backToHome()">← Հետ</button><h2>Իմ պրոֆիլը</h2></div>
+  <div class="card">
+   <div style="display:flex;gap:15px;align-items:center;flex-wrap:wrap">
+    <img id="profileImage" src="" alt="" style="width:78px;height:78px;border-radius:50%;object-fit:cover;background:#edf2fa">
+    <div><b id="profileEmail"></b><div class="small muted" id="profileName"></div></div>
+   </div>
+   <div style="margin-top:18px"><label class="label">Պրոֆիլի նկար</label><input id="profilePhotoInput" class="field" type="file" accept="image/*"><button class="btn btn-primary" style="margin-top:10px" onclick="uploadProfilePhoto()">Փոխել նկարը</button></div>
+   <div style="margin-top:15px"><label class="label">Անուն</label><input id="profileDisplayName" class="field" maxlength="60" placeholder="Քո անունը"><button class="btn btn-outline" style="margin-top:10px" onclick="saveProfileName()">Պահպանել անունը</button></div>
+  </div>
  </section>
 </main>
-
-<footer>Օգնիր ինձ · 5.14 Modern · Հայաստանի հայտարարությունների հարթակ</footer>
-
-<div id="imageModal" class="image-modal hidden" onclick="closeImageModal(event)" role="dialog" aria-modal="true">
- <button class="image-modal-close" type="button" aria-label="Փակել" onclick="closeImageModal()">×</button>
- <img id="imageModalPhoto" alt="Մեծացված նկար">
-</div>
-
-<div id="authModal" class="modal hidden">
- <div class="authbox">
-  <h2 id="authTitle">Մուտք գործել</h2>
-  <label>Էլեկտրոնային փոստ</label>
-  <input id="emailInput" type="email" placeholder="example@gmail.com">
-  <label>Գաղտնաբառ</label>
-  <div class="password-row">
-   <input id="passwordInput" type="password" placeholder="Գաղտնաբառ">
-   <button class="outline small" type="button" id="togglePasswordButton" onclick="togglePassword()">Ցույց տալ</button>
-  </div>
-  <button class="outline small" type="button" id="forgotPasswordButton" onclick="resetPassword()" style="width:100%;margin:0 0 9px">Մոռացե՞լ եք գաղտնաբառը</button>
-  <button class="primary" id="authSubmit" onclick="submitAuth()" style="width:100%">Մուտք գործել</button>
-  <button class="outline" id="authSwitch" onclick="switchAuth()" style="width:100%;margin-top:8px">Ստեղծել նոր հաշիվ</button>
-  <button class="outline" onclick="closeAuth()" style="width:100%;margin-top:8px">Փակել</button>
-  <p class="notice" id="authMessage"></p>
+<footer class="wrap">© 2026 Օգնիր ինձ • Հայաստանի հայտարարությունների հարթակ • 5.18 Modern</footer><div id="authModal" class="modal-back hidden">
+ <div class="modal">
+  <div class="close-row"><h3 id="authTitle">Մուտք գործել</h3><button class="btn btn-outline btn-small" onclick="closeAuth()">✕</button></div>
+  <div class="tabs"><button id="loginModeBtn" class="tab active" onclick="setAuthMode('login')">Մուտք</button><button id="registerModeBtn" class="tab" onclick="setAuthMode('register')">Գրանցում</button></div>
+  <input id="authName" class="field hidden" placeholder="Անուն">
+  <input id="authEmail" class="field" type="email" placeholder="Էլ. փոստ" autocomplete="email">
+  <input id="authPassword" class="field" type="password" placeholder="Գաղտնաբառ" autocomplete="current-password">
+  <button class="btn btn-primary" style="width:100%" id="authSubmitBtn" onclick="submitAuth()">Մուտք գործել</button>
+  <button class="btn btn-outline" style="width:100%;margin-top:8px" onclick="resetPassword()">Մոռացե՞լ եք գաղտնաբառը</button>
  </div>
 </div>
+<div id="contactModal" class="modal-back hidden">
+ <div class="modal">
+  <div class="close-row"><h3>Կապ հաստատել</h3><button class="btn btn-outline btn-small" onclick="closeContact()">✕</button></div>
+  <p class="small muted" id="contactAdTitle"></p>
+  <textarea id="contactMessage" class="field" placeholder="Գրիր հաղորդագրություն..." maxlength="1000"></textarea>
+  <button class="btn btn-primary" style="width:100%" onclick="sendContactMessage()">Ուղարկել</button>
+ </div>
+</div>
+<div id="toast" class="toast hidden"></div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import {
- getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
- signOut,onAuthStateChanged,sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import {
- getFirestore,collection,addDoc,doc,setDoc,updateDoc,deleteDoc,
- query,where,serverTimestamp,onSnapshot,runTransaction
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, updateProfile, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, serverTimestamp, getDoc, setDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyBqcJ_UStMuOyZxObysIExRmfAqtRFeJ6I",
@@ -268,891 +180,89 @@ const firebaseConfig={
  appId:"1:970248217888:web:4923d88904422e10b76345",
  measurementId:"G-GLWD0EG3C5"
 };
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-
 const CLOUDINARY_CLOUD_NAME="tvn2msig";
 const CLOUDINARY_UPLOAD_PRESET="ognir_indz_final_28";
-
-let currentUser=null;
-let allAds=[];
-let favorites=[];
-let activeTab="all";
-let editingId=null;
-let authMode="login";
-let adsUnsubscribe=null;
-let incomingUnsubscribe=null;
-let outgoingUnsubscribe=null;
-let profileUnsubscribe=null;
-let incomingRequests=[];
-let outgoingRequests=[];
-let newFiles=[];
-let editImages=[];
-let profileData=null;
-
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
-const FAV_KEY="ognir_indz_v512_favs";
-
-const categories=[
- "Տներ և անշարժ գույք",
- "Վարորդ և բեռնափոխադրում",
- "Մեքենաների վաճառք",
- "Տան վերանորոգում և վարպետներ",
- "Աշխատանք",
- "Այլ ծառայություններ"
-];
-
-window.premiumUnavailable=()=>{
- alert("Premium վճարային համակարգը դեռ միացված չէ։ Այս պահին վճարում կամ ակտիվացում չի կատարվում։");
-};
-
-function msg(t){alert(t)}
-
-function esc(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- }[c]));
-}
-
-function favKey(u){
- return `${FAV_KEY}_${u?.uid||"guest"}`;
-}
-
-function loadFav(u){
- try{
-  const x=JSON.parse(localStorage.getItem(favKey(u))||"[]");
-  favorites=Array.isArray(x)?[...new Set(x.map(String))]:[];
- }catch{
-  favorites=[];
+let currentUser=null,allAds=[],publishedAds=[],favorites=new Set(JSON.parse(localStorage.getItem("ognir_indz_v512_favs")||"[]"));
+let activeTab="all",adsListOpen=false,currentPage="home",editingAdId=null,detailAdId=null,contactAd=null,messageTab="incoming";
+let unsubAds=null,unsubIncoming=null,unsubOutgoing=null,unsubProfile=null,incomingMessages=[],outgoingMessages=[],userProfile={};
+let returnState={page:"home",adsListOpen:false,search:"",category:"",place:"",tab:"all",scroll:0};
+let selectedEditImages=[];
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3000)}
+function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function isPublished(a){return !a.status||a.status==="published"}
+function saveFavs(){localStorage.setItem("ognir_indz_v512_favs",JSON.stringify([...favorites]))}
+function setHeader(){const logged=!!currentUser;$("authTopBtn").classList.toggle("hidden",logged);$("profileTopBtn").classList.toggle("hidden",!logged);$("messagesTopBtn").classList.toggle("hidden",!logged);$("logoutTopBtn").classList.toggle("hidden",!logged)}
+function showPage(page){currentPage=page;["homePage","detailPage","addPage","messagesPage","profilePage"].forEach(id=>$(id).classList.add("hidden"));const map={home:"homePage",detail:"detailPage",add:"addPage",messages:"messagesPage",profile:"profilePage"};$(map[page]).classList.remove("hidden");window.scrollTo({top:0,behavior:"instant"})}
+function saveReturnState(){returnState={page:currentPage,adsListOpen,search:$("searchInput").value,category:$("categoryFilter").value,place:$("placeFilter").value,tab:activeTab,scroll:window.scrollY}}
+window.backToHome=()=>{showPage("home");adsListOpen=returnState.adsListOpen;$("adsSection").classList.toggle("hidden",!adsListOpen);$("searchInput").value=returnState.search;$("categoryFilter").value=returnState.category;$("placeFilter").value=returnState.place;setTab(returnState.tab);renderAds();setTimeout(()=>window.scrollTo(0,returnState.scroll),30)}
+window.toggleAdsList=()=>{adsListOpen=!adsListOpen;$("adsSection").classList.toggle("hidden",!adsListOpen);$("adsButtonTitle").textContent=adsListOpen?"Թաքցնել հայտարարությունները":"Հայտարարություններ";if(adsListOpen){renderAds();setTimeout(()=>$("adsSection").scrollIntoView({behavior:"smooth",block:"start"}),20)}}
+window.chooseCategory=cat=>{adsListOpen=true;$("adsSection").classList.remove("hidden");$("adsButtonTitle").textContent="Թաքցնել հայտարարությունները";$("categoryFilter").value=cat;activeTab="all";setTab("all");renderAds();$("adsSection").scrollIntoView({behavior:"smooth"})}
+window.setTab=tab=>{activeTab=tab;document.querySelectorAll(".tab[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));renderAds()}
+function updateCounts(){$("publishedCount").textContent=publishedAds.length}
+function updatePlaces(){const sel=$("placeFilter"),old=sel.value;const places=[...new Set(publishedAds.map(a=>a.place).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"hy"));sel.innerHTML='<option value="">Բոլոր վայրերը</option>'+places.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");if(places.includes(old))sel.value=old}
+function getFilteredAds(){let arr=[...publishedAds];const term=$("searchInput").value.trim().toLowerCase(),cat=$("categoryFilter").value,place=$("placeFilter").value;if(activeTab==="mine")arr=arr.filter(a=>currentUser&&(a.ownerId===currentUser.uid||a.ownerUid===currentUser.uid));if(activeTab==="favorites")arr=arr.filter(a=>favorites.has(a.id));if(cat)arr=arr.filter(a=>a.category===cat);if(place)arr=arr.filter(a=>a.place===place);if(term)arr=arr.filter(a=>[a.title,a.description,a.category,a.place].join(" ").toLowerCase().includes(term));return arr}
+window.renderAds=()=>{const grid=$("adsGrid");if(!grid)return;const arr=getFilteredAds();if(!arr.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">Այս որոնմամբ հայտարարություն չի գտնվել։</div>';return}grid.innerHTML=arr.map(a=>{const img=a.images?.[0]?.url||a.imageUrl||"";const mine=currentUser&&(a.ownerId===currentUser.uid||a.ownerUid===currentUser.uid);return `<article class="ad-card" onclick="openAdDetails('${a.id}')"><div class="ad-img">${img?`<img src="${escapeHtml(img)}" alt="">`:'<div class="no-img">📷</div>'}<button class="fav" onclick="event.stopPropagation();toggleFavorite('${a.id}')">${favorites.has(a.id)?"♥":"♡"}</button></div><div class="ad-body"><div class="ad-title">${escapeHtml(a.title||"Անվերնագիր")}</div><div class="price">${escapeHtml(a.price||"Գինը՝ պայմանագրային")}</div><div class="ad-meta"><span>📍 ${escapeHtml(a.place||"")}</span><span>${escapeHtml(a.category||"")}</span></div><div class="ad-meta"><span>👁 ${Number(a.views||0)} դիտում</span><span>${mine?"Իմ հայտարարությունը":"Դիտել →"}</span></div></div></article>`}).join("");observeAdCards()}
+window.toggleFavorite=id=>{if(favorites.has(id))favorites.delete(id);else favorites.add(id);saveFavs();renderAds();toast(favorites.has(id)?"Ավելացվեց ընտրվածների մեջ":"Հեռացվեց ընտրվածներից")}
+function observeAdCards(){if(!("IntersectionObserver"in window))return;const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const id=e.target.dataset.adid;if(id)countUniqueView(id);obs.unobserve(e.target)}})},{threshold:.55});document.querySelectorAll(".ad-card").forEach((el,i)=>{const a=getFilteredAds()[i];if(a){el.dataset.adid=a.id;obs.observe(el)}})}
+async function countUniqueView(id){if(!currentUser)return;const key=`ognir_view_${currentUser.uid}_${id}`;if(localStorage.getItem(key))return;const ad=publishedAds.find(x=>x.id===id);if(!ad||ad.ownerId===currentUser.uid||ad.ownerUid===currentUser.uid)return;try{await runTransaction(db,async tx=>{const ref=doc(db,"ads",id),snap=await tx.get(ref);if(snap.exists())tx.update(ref,{views:Number(snap.data().views||0)+1})});localStorage.setItem(key,"1")}catch(e){console.warn("view counter",e)}}
+window.openAdDetails=async id=>{saveReturnState();const a=publishedAds.find(x=>x.id===id);if(!a)return;detailAdId=id;renderDetail(a);showPage("detail");countUniqueView(id)}
+function renderDetail(a){$("detailContent").dataset.adId=a.id;const imgs=(a.images||[]).map(x=>typeof x==="string"?{url:x}:x).filter(x=>x.url);if(!imgs.length&&a.imageUrl)imgs.push({url:a.imageUrl});const first=imgs[0]?.url||"";const mine=currentUser&&(a.ownerId===currentUser.uid||a.ownerUid===currentUser.uid);$("detailContent").innerHTML=`<div class="detail-layout"><div><img id="detailMainImage" class="detail-main-image" src="${escapeHtml(first)}" alt="${escapeHtml(a.title||"Հայտարարության նկար")}" style="${first?"":"display:none"}">${!first?'<div class="empty" style="height:220px">Նկար չի ավելացվել</div>':""}<div class="thumbs">${imgs.map((x,i)=>`<img class="${i===0?"selected":""}" src="${escapeHtml(x.url)}" onclick="selectDetailImage(this,'${escapeHtml(x.url)}')">`).join("")}</div></div><div><div class="detail-price">${escapeHtml(a.price||"Գինը՝ պայմանագրային")}</div><h2 style="margin:9px 0">${escapeHtml(a.title||"")}</h2><div class="detail-info"><p>📂 <b>Բաժին՝</b> ${escapeHtml(a.category||"Չնշված")}</p><p>📍 <b>Վայր՝</b> ${escapeHtml(a.place||"Չնշված")}</p><p>👤 <b>Հեղինակ՝</b> ${escapeHtml(a.ownerName||a.ownerEmail||"Օգտատեր")}</p><p>👁 <b>Դիտումներ՝</b> ${Number(a.views||0)}</p>${a.phone?`<p>☎ <b>Հեռախոս՝</b> ${escapeHtml(a.phone)}</p>`:""}</div><h3>Նկարագրություն</h3><div class="detail-text">${escapeHtml(a.description||"Նկարագրություն չկա")}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:17px"><button class="btn btn-primary" onclick="contactOwner('${a.id}')">Կապ հաստատել</button><button class="btn btn-outline" onclick="toggleFavorite('${a.id}');renderDetail(publishedAds.find(x=>x.id==='${a.id}'))">${favorites.has(a.id)?"♥ Ընտրված է":"♡ Ընտրել"}</button>${mine?`<button class="btn btn-soft" onclick="editAd('${a.id}')">Խմբագրել</button><button class="btn btn-danger" onclick="deleteAd('${a.id}')">Ջնջել</button>`:""}</div></div></div>`}
+window.selectDetailImage=(el,url)=>{$("detailMainImage").src=url;document.querySelectorAll(".thumbs img").forEach(x=>x.classList.remove("selected"));el.classList.add("selected")}
+window.openAddPage=()=>{if(!currentUser){toast("Հայտարարություն ավելացնելու համար նախ մուտք գործիր");openAuth();return}saveReturnState();editingAdId=null;$("adForm").reset();$("formHeading").textContent="Ավելացնել հայտարարություն";$("saveAdBtn").textContent="Հրապարակել";$("imagePreview").innerHTML="";selectedEditImages=[];showPage("add")}
+window.editAd=id=>{const a=publishedAds.find(x=>x.id===id);if(!a||!currentUser)return;saveReturnState();editingAdId=id;selectedEditImages=(a.images||[]).map(x=>typeof x==="string"?{url:x}:x);$("formHeading").textContent="Խմբագրել հայտարարությունը";$("saveAdBtn").textContent="Պահպանել փոփոխությունները";$("adTitle").value=a.title||"";$("adCategory").value=a.category||"";$("adPlace").value=a.place||"";$("adPrice").value=a.price||"";$("adPhone").value=a.phone||"";$("adDescription").value=a.description||"";$("imagePreview").innerHTML=selectedEditImages.map(x=>`<img src="${escapeHtml(x.url)}">`).join("");showPage("add")}
+async function uploadImages(files){if(files.length>10)throw Error("Կարելի է ընտրել առավելագույնը 10 նկար");const result=[];for(const file of files){if(!file.type.startsWith("image/"))continue;if(file.size>5*1024*1024)throw Error("Յուրաքանչյուր նկարը պետք է լինի մինչև 5 ՄԲ");const fd=new FormData();fd.append("file",file);fd.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,{method:"POST",body:fd});const data=await r.json();if(!r.ok)throw Error(data.error?.message||"Նկարի վերբեռնումը չհաջողվեց");result.push({url:data.secure_url,publicId:data.public_id})}return result}
+window.saveAd=async e=>{e.preventDefault();if(!currentUser){toast("Նախ մուտք գործիր");return}const btn=$("saveAdBtn");btn.disabled=true;btn.textContent="Պահպանվում է...";try{const newImages=await uploadImages([...$("adImages").files]);const images=[...selectedEditImages,...newImages];const data={title:$("adTitle").value.trim(),category:$("adCategory").value,place:$("adPlace").value.trim(),price:$("adPrice").value.trim(),phone:$("adPhone").value.trim(),description:$("adDescription").value.trim(),images,updatedAt:serverTimestamp()};if(editingAdId){await updateDoc(doc(db,"ads",editingAdId),data);toast("Հայտարարությունը թարմացվեց")}else{Object.assign(data,{views:0,ownerId:currentUser.uid,ownerUid:currentUser.uid,ownerEmail:currentUser.email,ownerName:userProfile.displayName||currentUser.displayName||"",status:"published",createdAt:serverTimestamp()});await addDoc(collection(db,"ads"),data);toast("Հայտարարությունը հրապարակվեց")}adsListOpen=true;$("adsSection").classList.remove("hidden");$("adsButtonTitle").textContent="Թաքցնել հայտարարությունները";activeTab="all";showPage("home");renderAds()}catch(err){console.error(err);toast("Չհաջողվեց պահպանել․ "+(err.message||"Ստուգիր կապը կամ Firestore Rules-ը"))}finally{btn.disabled=false;btn.textContent=editingAdId?"Պահպանել փոփոխությունները":"Հրապարակել"}}
+window.deleteAd=async id=>{if(!currentUser)return;const a=publishedAds.find(x=>x.id===id);if(!a)return;if(!confirm("Ջնջե՞լ այս հայտարարությունը։"))return;try{await deleteDoc(doc(db,"ads",id));toast("Հայտարարությունը ջնջվեց");backToHome()}catch(e){toast("Չհաջողվեց ջնջել։ Ստուգիր Firestore Rules-ը։")}}
+window.contactOwner=id=>{const a=publishedAds.find(x=>x.id===id);if(!a)return;if(!currentUser){toast("Կապ հաստատելու համար մուտք գործիր");openAuth();return}if(a.ownerId===currentUser.uid||a.ownerUid===currentUser.uid){toast("Սա քո հայտարարությունն է");return}contactAd=a;$("contactAdTitle").textContent=a.title||"";$("contactMessage").value="";if(a.phone&&confirm("Հեղինակը նշել է հեռախոսահամար։ Բացե՞լ զանգը։")){location.href="tel:"+a.phone;return}$("contactModal").classList.remove("hidden")}
+window.closeContact=()=>{$("contactModal").classList.add("hidden")}
+window.sendContactMessage=async()=>{if(!currentUser||!contactAd)return;const message=$("contactMessage").value.trim();if(!message){toast("Գրիր հաղորդագրությունը");return}try{await addDoc(collection(db,"contactRequests"),{adId:contactAd.id,adTitle:contactAd.title||"",fromUid:currentUser.uid,fromEmail:currentUser.email,toUid:contactAd.ownerId||contactAd.ownerUid,toEmail:contactAd.ownerEmail||"",message,status:"unread",createdAt:serverTimestamp()});closeContact();toast("Հաղորդագրությունն ուղարկվեց")}catch(e){console.error(e);toast("Չհաջողվեց ուղարկել հաղորդագրությունը։ Ստուգիր Firestore Rules-ը։")}}
+window.openMessages=()=>{if(!currentUser){openAuth();return}saveReturnState();showPage("messages");renderMessages()}
+window.showMessageTab=tab=>{messageTab=tab;$("incomingTab").classList.toggle("active",tab==="incoming");$("outgoingTab").classList.toggle("active",tab==="outgoing");renderMessages()}
+function renderMessages(){const list=$("messagesList"),items=messageTab==="incoming"?incomingMessages:outgoingMessages;if(!items.length){list.innerHTML='<div class="empty">Հաղորդագրություններ դեռ չկան։</div>';return}list.innerHTML=items.map(m=>`<div class="message-item ${m.status==="unread"?"unread":""}"><div class="message-top"><b>${messageTab==="incoming"?"Ուղարկող՝ "+escapeHtml(m.fromEmail||"Օգտատեր"):"Ստացող՝ "+escapeHtml(m.toEmail||"Օգտատեր")}</b><span class="badge ${m.status==="unread"?"unread":""}">${m.status==="unread"?"Չկարդացված":m.status==="viewed"?"Կարդացված":"Ուղարկված"}</span></div><p><b>Հայտարարություն՝</b> ${escapeHtml(m.adTitle||"")}</p><p>${escapeHtml(m.message||"")}</p>${messageTab==="incoming"&&m.status==="unread"?`<button class="btn btn-soft btn-small" onclick="markRequestRead('${m.id}')">Նշել որպես կարդացված</button>`:""}</div>`).join("")}
+window.markRequestRead=async id=>{try{await updateDoc(doc(db,"contactRequests",id),{status:"viewed"});toast("Նշվեց որպես կարդացված")}catch(e){toast("Չհաջողվեց փոխել կարգավիճակը։ Ստուգիր Firestore Rules-ը։")}}
+function listenMessages(){if(unsubIncoming)unsubIncoming();if(unsubOutgoing)unsubOutgoing();if(!currentUser)return;unsubIncoming=onSnapshot(query(collection(db,"contactRequests"),where("toUid","==",currentUser.uid)),snap=>{incomingMessages=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));const n=incomingMessages.filter(m=>m.status==="unread").length;$("unreadTop").textContent=n;renderMessages()},err=>{console.error("incoming messages",err);toast("Ստացված հաղորդագրությունները բեռնել չհաջողվեց․ ստուգիր Firestore Rules-ը")});unsubOutgoing=onSnapshot(query(collection(db,"contactRequests"),where("fromUid","==",currentUser.uid)),snap=>{outgoingMessages=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderMessages()},err=>{console.error("outgoing messages",err);toast("Ուղարկված հաղորդագրությունները բեռնել չհաջողվեց․ ստուգիր Firestore Rules-ը")})}
+window.openProfile=()=>{if(!currentUser)return;saveReturnState();$("profileEmail").textContent=currentUser.email||"";$("profileName").textContent=userProfile.displayName||currentUser.displayName||"";$("profileDisplayName").value=userProfile.displayName||currentUser.displayName||"";$("profileImage").src=userProfile.photoURL||currentUser.photoURL||"https://placehold.co/100x100?text=User";showPage("profile")}
+window.saveProfileName=async()=>{if(!currentUser)return;const name=$("profileDisplayName").value.trim();try{await setDoc(doc(db,"userProfiles",currentUser.uid),{displayName:name,updatedAt:serverTimestamp()},{merge:true});await updateProfile(currentUser,{displayName:name});userProfile.displayName=name;$("profileName").textContent=name;toast("Անունը պահպանվեց")}catch(e){toast("Չհաջողվեց պահպանել անունը")}}
+window.uploadProfilePhoto=async()=>{if(!currentUser)return;const file=$("profilePhotoInput").files[0];if(!file){toast("Նախ ընտրիր նկար");return}try{const [img]=await uploadImages([file]);await setDoc(doc(db,"userProfiles",currentUser.uid),{photoURL:img.url,updatedAt:serverTimestamp()},{merge:true});userProfile.photoURL=img.url;$("profileImage").src=img.url;toast("Պրոֆիլի նկարը փոխվեց")}catch(e){toast("Նկարը չվերբեռնվեց․ "+e.message)}}
+function listenProfile(){if(unsubProfile)unsubProfile();if(!currentUser)return;unsubProfile=onSnapshot(doc(db,"userProfiles",currentUser.uid),snap=>{userProfile=snap.exists()?snap.data():{};$("profileName").textContent=userProfile.displayName||currentUser.displayName||"";$("profileImage").src=userProfile.photoURL||currentUser.photoURL||"https://placehold.co/100x100?text=User"})}
+window.openAuth=()=>{$("authModal").classList.remove("hidden")}
+window.closeAuth=()=>{$("authModal").classList.add("hidden")}
+let authMode="login";
+window.setAuthMode=mode=>{authMode=mode;$("authTitle").textContent=mode==="login"?"Մուտք գործել":"Գրանցում";$("authName").classList.toggle("hidden",mode!=="register");$("loginModeBtn").classList.toggle("active",mode==="login");$("registerModeBtn").classList.toggle("active",mode==="register");$("authSubmitBtn").textContent=mode==="login"?"Մուտք գործել":"Գրանցվել"}
+window.submitAuth=async()=>{const email=$("authEmail").value.trim(),pass=$("authPassword").value,name=$("authName").value.trim();if(!email||!pass){toast("Լրացրու էլ. փոստն ու գաղտնաբառը");return}try{if(authMode==="register"){const cred=await createUserWithEmailAndPassword(auth,email,pass);if(name)await updateProfile(cred.user,{displayName:name});await setDoc(doc(db,"userProfiles",cred.user.uid),{displayName:name,createdAt:serverTimestamp()},{merge:true});toast("Գրանցումը հաջողվեց")}else{await signInWithEmailAndPassword(auth,email,pass);toast("Մուտքը հաջողվեց")}closeAuth()}catch(e){toast("Մուտքի սխալ․ "+(e.code||e.message))}}
+window.resetPassword=async()=>{const email=$("authEmail").value.trim();if(!email){toast("Նախ գրիր էլ. փոստի հասցեն");return}try{await sendPasswordResetEmail(auth,email);toast("Վերականգնման նամակն ուղարկվեց")}catch(e){toast("Չհաջողվեց ուղարկել նամակը")}}
+window.logout=async()=>{try{await signOut(auth);toast("Դուրս եկար հաշվից")}catch(e){toast("Չհաջողվեց դուրս գալ")}}
+function listenAds(){if(unsubAds)unsubAds();unsubAds=onSnapshot(collection(db,"ads"),snap=>{allAds=snap.docs.map(d=>({id:d.id,...d.data()}));publishedAds=allAds.filter(isPublished).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));updateCounts();updatePlaces();renderAds();if(currentPage==="detail"&&detailAdId){const updated=publishedAds.find(a=>a.id===detailAdId);if(updated)renderDetail(updated);else backToHome()}},err=>{console.error(err);toast("Հայտարարությունները բեռնել չհաջողվեց։ Ստուգիր Firestore Rules-ը։")})}
+function handleAuthState(user){
+ currentUser=user;
+ setHeader();
+ if(user){
+  listenMessages();
+  listenProfile();
+ }else{
+  if(unsubIncoming)unsubIncoming();
+  if(unsubOutgoing)unsubOutgoing();
+  if(unsubProfile)unsubProfile();
+  incomingMessages=[];
+  outgoingMessages=[];
+  userProfile={};
+  $("unreadTop").textContent="0";
  }
- updateFavCount();
-}
-
-function saveFav(){
- try{
-  localStorage.setItem(favKey(currentUser),JSON.stringify(favorites));
- }catch(e){
-  console.warn(e);
- }
- updateFavCount();
-}
-
-function updateFavCount(){
- $("totalFavs").textContent=favorites.length;
-}
-
-function dateText(v){
- try{
-  let d;
-  if(v?.toDate)d=v.toDate();
-  else if(v?.seconds)d=new Date(v.seconds*1000);
-  else if(typeof v==="number")d=new Date(v);
-  else if(typeof v==="string"&&v.trim())d=new Date(v);
-  else return "Ամսաթիվը նշված չէ";
-  if(!d||isNaN(d.getTime()))return "Ամսաթիվը նշված չէ";
-  return d.toLocaleDateString("hy-AM");
- }catch{
-  return "Ամսաթիվը նշված չէ";
- }
-}
-
-function dateSort(v){
- try{
-  if(v?.seconds)return v.seconds;
-  if(v?.toDate)return Math.floor(v.toDate().getTime()/1000);
-  const d=(typeof v==="number")?new Date(v):v?new Date(v):null;
-  return d&&!isNaN(d.getTime())?Math.floor(d.getTime()/1000):0;
- }catch{
-  return 0;
- }
-}
-
-function normalizeCategory(c){
- const old={
-  "Տան ծառայություններ":"Տան վերանորոգում և վարպետներ",
-  "Տան ծառայություն":"Տան վերանորոգում և վարպետներ",
-  "Վարորդ և բեռ":"Վարորդ և բեռնափոխադրում",
-  "Վարորդ և բեռնափոխադրումներ":"Վարորդ և բեռնափոխադրում",
-  "Այլ":"Այլ ծառայություններ",
-  "Ծառայություններ":"Այլ ծառայություններ"
- };
- return old[String(c||"").trim()]||String(c||"").trim()||"Այլ ծառայություններ";
-}
-
-function errText(e){
- const m={
-  "auth/invalid-email":"Էլ․ փոստի հասցեն սխալ է։",
-  "auth/user-not-found":"Այս հասցեով հաշիվ չի գտնվել։",
-  "auth/wrong-password":"Գաղտնաբառը սխալ է։",
-  "auth/invalid-credential":"Մուտքի տվյալները սխալ են։",
-  "auth/email-already-in-use":"Այս հասցեով հաշիվ արդեն կա։",
-  "auth/weak-password":"Գաղտնաբառը չափազանց կարճ է։",
-  "auth/too-many-requests":"Շատ փորձեր են կատարվել։ Փորձիր ավելի ուշ։",
-  "permission-denied":"Firebase-ի թույլտվությունը չի բավարարում գործողության համար։"
- };
- return m[e.code]||e.message||"Անհայտ սխալ";
-}
-
-function updateAuth(){
- $("authStatus").textContent=currentUser
-  ?"Մուտք գործած է՝ "+currentUser.email
-  :"Մուտք գործած չես։ Կարող ես դիտել հայտարարությունները։";
-
- $("authButton").textContent=currentUser?"Դուրս գալ":"Մուտք / Գրանցում";
- $("authButton").onclick=currentUser?logout:openAuth;
- $("loginHint").classList.toggle("hidden",!!currentUser);
- $("publishButton").disabled=!currentUser;
- $("profileUploadLabel").classList.toggle("hidden",!currentUser);
- $("profileAvatar").classList.toggle("hidden",!currentUser);
- $("profileName").classList.toggle("hidden",!currentUser);
-
- if(!currentUser){
-  $("profileAvatar").removeAttribute("src");
-  $("profileName").textContent="";
- }
-}
-
-window.openAuth=()=>{
- authMode="login";
- updateAuthMode();
- $("authMessage").textContent="";
- $("authModal").classList.remove("hidden");
-};
-
-window.closeAuth=()=>{
- $("authModal").classList.add("hidden");
-};
-
-function updateAuthMode(){
- $("authTitle").textContent=authMode==="login"?"Մուտք գործել":"Գրանցվել";
- $("authSubmit").textContent=authMode==="login"?"Մուտք գործել":"Գրանցվել";
- $("authSwitch").textContent=authMode==="login"?"Ստեղծել նոր հաշիվ":"Արդեն ունեմ հաշիվ";
- $("forgotPasswordButton").classList.toggle("hidden",authMode!=="login");
-}
-
-window.switchAuth=()=>{
- authMode=authMode==="login"?"register":"login";
- updateAuthMode();
- $("authMessage").textContent="";
-};
-
-window.togglePassword=()=>{
- const p=$("passwordInput");
- p.type=p.type==="password"?"text":"password";
- $("togglePasswordButton").textContent=p.type==="password"?"Ցույց տալ":"Թաքցնել";
-};
-
-window.resetPassword=async()=>{
- const email=$("emailInput").value.trim();
- if(!email){
-  $("authMessage").textContent="Նախ գրիր էլեկտրոնային փոստի հասցեն։";
-  return;
- }
- try{
-  await sendPasswordResetEmail(auth,email);
-  $("authMessage").textContent="Վերականգնման նամակն ուղարկվել է։ Ստուգիր մուտքային նամակներն ու Spam բաժինը։";
- }catch(e){
-  $("authMessage").textContent=errText(e);
- }
-};
-
-window.submitAuth=async()=>{
- const email=$("emailInput").value.trim();
- const password=$("passwordInput").value;
-
- if(!email||!password){
-  $("authMessage").textContent="Լրացրու էլեկտրոնային փոստն ու գաղտնաբառը։";
-  return;
- }
-
- try{
-  $("authSubmit").disabled=true;
-  if(authMode==="login"){
-   await signInWithEmailAndPassword(auth,email,password);
-  }else{
-   await createUserWithEmailAndPassword(auth,email,password);
-  }
-  closeAuth();
-  $("passwordInput").value="";
- }catch(e){
-  $("authMessage").textContent=errText(e);
- }finally{
-  $("authSubmit").disabled=false;
- }
-};
-
-async function logout(){
- if(!confirm("Դուրս գա՞լ հաշվից։"))return;
- try{
-  await signOut(auth);
- }catch(e){
-  msg(errText(e));
- }
-}
-
-function updatePlaces(){
- const s=$("placeFilter");
- const old=s.value;
- const places=[...new Set(allAds.map(a=>a.place).filter(Boolean))].sort();
-
- s.innerHTML='<option value="">Բոլոր բնակավայրերը</option>';
- places.forEach(p=>{
-  const o=document.createElement("option");
-  o.value=p;
-  o.textContent=p;
-  s.appendChild(o);
- });
- s.value=places.includes(old)?old:"";
-}
-
-function startAds(){
- if(adsUnsubscribe)adsUnsubscribe();
-
- adsUnsubscribe=onSnapshot(collection(db,"ads"),snap=>{
-  allAds=snap.docs.map(d=>{
-   const data=d.data();
-   return{id:d.id,...data,category:normalizeCategory(data.category)};
-  });
-
-  allAds.sort((a,b)=>dateSort(b.createdAt)-dateSort(a.createdAt));
-  renderAds();
-  updatePlaces();
-  if(activeTab==="requests")renderReq();
- },e=>{
-  $("adsList").innerHTML=`<div class="empty">Չհաջողվեց բեռնել։ ${esc(errText(e))}</div>`;
- });
-}
-
-function filtered(){
- const s=$("searchInput").value.trim().toLowerCase();
- const c=$("categoryFilter").value;
- const p=$("placeFilter").value;
-
- return allAds.filter(a=>{
-  const text=[a.title,a.description,a.place,a.category].join(" ").toLowerCase();
-  let tab=true;
-
-  if(activeTab==="mine")tab=!!currentUser&&a.ownerId===currentUser.uid;
-  if(activeTab==="favorites")tab=favorites.includes(a.id);
-
-  return(!s||text.includes(s))
-   &&(!c||normalizeCategory(a.category)===normalizeCategory(c))
-   &&(!p||a.place===p)
-   &&tab;
- });
-}
-
-function renderAds(){
- $("totalAds").textContent=allAds.length;
- const list=filtered();
-
- if(activeTab==="requests"){
-  $("adsSection").classList.add("hidden");
-  $("requestsSection").classList.remove("hidden");
-  return;
- }
-
- $("adsSection").classList.remove("hidden");
- $("requestsSection").classList.add("hidden");
-
- if(!list.length){
-  $("adsList").innerHTML='<div class="empty">Այս բաժնում հայտարարություններ չկան։</div>';
-  return;
- }
-
- $("adsList").innerHTML=list.map(a=>{
-  const own=currentUser&&a.ownerId===currentUser.uid;
-  const fav=favorites.includes(a.id);
-  const images=Array.isArray(a.images)?a.images:[];
-
-  const gallery=images.length
-   ?`<div class="ad-gallery">${images.slice(0,6).map((im,i)=>
-     `<img src="${esc(im.url)}" alt="Հայտարարության նկար ${i+1}" loading="lazy" onclick="openImageModal(this.src)">`
-    ).join("")}</div>`
-   :"";
-
-  return `<article class="ad" data-ad-id="${esc(a.id)}">
-   ${gallery}
-   <span class="badge">${esc(normalizeCategory(a.category))}</span>
-   <h3>${esc(a.title)}</h3>
-   <div class="meta">📍 ${esc(a.place||"Վայրը նշված չէ")}</div>
-   <div class="meta">📅 ${dateText(a.createdAt)} · 👁 Դիտումներ՝ ${Number(a.views||0)}</div>
-   <div class="price">${esc(a.price||"Գինը՝ պայմանագրային")}</div>
-   <p>${esc(a.description)}</p>
-   ${a.phone?`<div class="meta">☎ ${esc(a.phone)}</div>`:""}
-   <div class="meta">Հեղինակ՝ ${esc(a.ownerEmail||"Օգտատեր")}</div>
-   <div class="actions">
-    <button class="outline small" onclick="toggleFavorite('${a.id}')">${fav?"★ Ընտրված է":"☆ Ընտրել"}</button>
-    ${own
-     ?`<button class="outline small" onclick="editAd('${a.id}')">Խմբագրել</button><button class="danger small" onclick="removeAd('${a.id}')">Ջնջել</button>`
-     :`<button class="primary small" onclick="contactOwner('${a.id}')">Կապ հաստատել</button>`
-    }
-   </div>
-  </article>`;
- }).join("");
-}
-
-window.toggleFavorite=id=>{
- favorites=favorites.includes(id)
-  ?favorites.filter(x=>x!==id)
-  :[...favorites,id];
- saveFav();
- renderAds();
-};
-
-window.openImageModal=url=>{
- $("imageModalPhoto").src=url;
- $("imageModal").classList.remove("hidden");
-};
-
-window.closeImageModal=e=>{
- if(e&&e.target!==$("imageModal"))return;
- $("imageModal").classList.add("hidden");
- $("imageModalPhoto").src="";
-};
-
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){
-  closeImageModal();
-  $("authModal").classList.add("hidden");
- }
-});
-
-/* Դիտումների հաշվիչ.
-   Հաշվում է միայն մուտք գործած այցելուների դիտումները։
-   Մեկ դիտարկիչում նույն հայտարարությունը հաշվվում է մեկ անգամ։ */
-async function countUniqueView(adId){
- if(!currentUser)return;
-
- const key="ognir_indz_viewed_"+adId;
-
- try{
-  if(localStorage.getItem(key)==="1")return;
-  localStorage.setItem(key,"1");
- }catch(e){
-  console.warn("Local storage:",e);
-  return;
- }
-
- try{
-  await runTransaction(db,async tx=>{
-   const ref=doc(db,"ads",adId);
-   const snap=await tx.get(ref);
-
-   if(!snap.exists())return;
-
-   const oldViews=Number(snap.data().views||0);
-   tx.update(ref,{views:oldViews+1});
-  });
- }catch(e){
-  try{localStorage.removeItem(key)}catch{}
-  console.warn("View count:",e);
- }
-}
-
-async function loadProfile(){
- profileUnsubscribe?.();
- profileUnsubscribe=null;
- profileData=null;
-
- if(!currentUser)return;
-
- profileUnsubscribe=onSnapshot(doc(db,"userProfiles",currentUser.uid),snap=>{
-  profileData=snap.exists()?snap.data():{};
-  const url=profileData.photoURL||"";
-
-  if(url){
-   $("profileAvatar").src=url;
-   $("profileAvatar").classList.remove("hidden");
-  }else{
-   $("profileAvatar").removeAttribute("src");
-  }
-
-  $("profileName").textContent=
-   profileData.displayName||currentUser.email||"Օգտատեր";
- },e=>console.warn("Profile:",e));
-}
-
-$("profilePhotoInput").addEventListener("change",async e=>{
- const f=e.target.files?.[0];
- e.target.value="";
-
- if(!f||!currentUser)return;
-
- if(!f.type.startsWith("image/")||f.size>5*1024*1024){
-  msg("Ընտրիր նկար՝ մինչև 5 ՄԲ։");
-  return;
- }
-
- try{
-  const form=new FormData();
-  form.append("file",f);
-  form.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
-
-  const r=await fetch(
-   `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-   {method:"POST",body:form}
-  );
-
-  const data=await r.json();
-
-  if(!r.ok||!data.secure_url){
-   throw new Error(data.error?.message||"Նկարը չվերբեռնվեց։");
-  }
-
-  await setDoc(doc(db,"userProfiles",currentUser.uid),{
-   photoURL:data.secure_url,
-   displayName:currentUser.displayName||currentUser.email||"Օգտատեր",
-   updatedAt:serverTimestamp()
-  },{merge:true});
-
-  msg("Պրոֆիլի նկարը պահպանվեց։");
- }catch(err){
-  msg("Չհաջողվեց փոխել նկարը։ "+errText(err));
- }
-});
-
-function showPreviews(){
- const box=$("imagePreview");
- box.innerHTML="";
-
- editImages.forEach((im,i)=>{
-  const d=document.createElement("div");
-  d.className="preview-item";
-  d.innerHTML=`<img src="${esc(im.url)}" alt="Նախկին նկար"><button type="button" aria-label="Հեռացնել նկարը">×</button>`;
-  d.querySelector("button").onclick=()=>{
-   editImages.splice(i,1);
-   showPreviews();
-  };
-  box.appendChild(d);
- });
-
- newFiles.forEach((f,i)=>{
-  const d=document.createElement("div");
-  d.className="preview-item";
-
-  const img=document.createElement("img");
-  img.src=URL.createObjectURL(f);
-  img.onload=()=>URL.revokeObjectURL(img.src);
-  img.alt=f.name;
-
-  const b=document.createElement("button");
-  b.type="button";
-  b.textContent="×";
-  b.onclick=()=>{
-   newFiles.splice(i,1);
-   showPreviews();
-  };
-
-  d.append(img,b);
-  box.appendChild(d);
- });
-}
-
-$("adImages").addEventListener("change",e=>{
- const picked=[...e.target.files];
-
- for(const f of picked){
-  if(!f.type.startsWith("image/")){
-   msg("Ընտրիր միայն նկարներ։");
-   continue;
-  }
-
-  if(f.size>5*1024*1024){
-   msg("Յուրաքանչյուր նկարը պետք է լինի մինչև 5 ՄԲ։");
-   continue;
-  }
-
-  if(editImages.length+newFiles.length<10){
-   newFiles.push(f);
-  }else{
-   msg("Կարելի է ավելացնել առավելագույնը 10 նկար։");
-   break;
-  }
- }
-
- e.target.value="";
- showPreviews();
-});
-
-window.editAd=id=>{
- if(!currentUser)return;
-
- const a=allAds.find(x=>x.id===id);
- if(!a||a.ownerId!==currentUser.uid)return;
-
- editingId=id;
- editImages=Array.isArray(a.images)?[...a.images]:[];
- newFiles=[];
-
- $("adTitle").value=a.title||"";
- $("adCategory").value=normalizeCategory(a.category);
- $("adPlace").value=a.place||"";
- $("adPhone").value=a.phone||"";
- $("adPrice").value=a.price||"";
- $("adDescription").value=a.description||"";
-
- $("formHeading").textContent="Խմբագրել հայտարարությունը";
- $("publishButton").textContent="Պահպանել փոփոխությունները";
- $("cancelEdit").classList.remove("hidden");
-
- showPreviews();
- $("adEditor").scrollIntoView({behavior:"smooth",block:"center"});
-};
-
-window.cancelEditing=()=>{
- editingId=null;
- editImages=[];
- newFiles=[];
-
- $("adForm").reset();
- $("imagePreview").innerHTML="";
- $("uploadStatus").textContent="";
- $("formHeading").textContent="Հայտարարություն ավելացնել";
- $("publishButton").textContent="Հրապարակել հայտարարությունը";
- $("cancelEdit").classList.add("hidden");
-};
-
-async function uploadImages(files){
- const out=[];
-
- for(let i=0;i<files.length;i++){
-  const f=files[i];
-  const form=new FormData();
-
-  form.append("file",f);
-  form.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
-
-  $("uploadStatus").textContent=`Նկարների վերբեռնում՝ ${i+1}/${files.length}`;
-
-  const response=await fetch(
-   `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-   {method:"POST",body:form}
-  );
-
-  let result={};
-
-  try{
-   result=await response.json();
-  }catch(e){
-   throw new Error("Cloudinary-ից սխալ պատասխան ստացվեց։");
-  }
-
-  if(!response.ok){
-   throw new Error(result.error?.message||"Cloudinary-ում նկարը չվերբեռնվեց։");
-  }
-
-  if(!result.secure_url){
-   throw new Error("Նկարի հղումը չստացվեց Cloudinary-ից։");
-  }
-
-  out.push({
-   url:result.secure_url,
-   publicId:result.public_id||""
-  });
- }
-
- return out;
-}
-
-$("adForm").addEventListener("submit",async e=>{
- e.preventDefault();
-
- if(!currentUser){
-  openAuth();
-  return;
- }
-
- const data={
-  title:$("adTitle").value.trim(),
-  category:normalizeCategory($("adCategory").value),
-  place:$("adPlace").value.trim(),
-  phone:$("adPhone").value.trim(),
-  price:$("adPrice").value.trim(),
-  description:$("adDescription").value.trim()
- };
-
- if(!data.title||!data.place||!data.description){
-  msg("Լրացրու պարտադիր դաշտերը։");
-  return;
- }
-
- if(editImages.length+newFiles.length>10){
-  msg("Առավելագույնը 10 նկար կարելի է կցել։");
-  return;
- }
-
- try{
-  $("publishButton").disabled=true;
-
-  let adId=editingId;
-
-  if(!adId){
-   const dr=doc(collection(db,"ads"));
-   adId=dr.id;
-
-   const uploaded=await uploadImages(newFiles);
-
-   await setDoc(dr,{
-    ...data,
-    images:uploaded,
-    views:0,
-    ownerId:currentUser.uid,
-    ownerUid:currentUser.uid,
-    ownerEmail:currentUser.email||"",
-    status:"published",
-    createdAt:serverTimestamp()
-   });
-  }else{
-   const old=allAds.find(x=>x.id===editingId);
-
-   if(!old||old.ownerId!==currentUser.uid){
-    throw new Error("Դու չես կարող խմբագրել այս հայտարարությունը։");
-   }
-
-   const uploaded=await uploadImages(newFiles);
-
-   await updateDoc(doc(db,"ads",adId),{
-    ...data,
-    images:[...editImages,...uploaded],
-    updatedAt:serverTimestamp()
-   });
-  }
-
-  msg(editingId?"Հայտարարությունը թարմացվեց։":"Հայտարարությունը հրապարակվեց։");
-  cancelEditing();
-  activeTab="all";
-  setTab();
-
- }catch(e){
-  msg("Չհաջողվեց պահպանել։ "+errText(e));
- }finally{
-  $("publishButton").disabled=!currentUser;
-  $("uploadStatus").textContent="";
- }
-});
-
-window.removeAd=async id=>{
- if(!currentUser)return;
-
- const a=allAds.find(x=>x.id===id);
- if(!a||a.ownerId!==currentUser.uid)return;
-
- if(!confirm("Ջնջե՞լ այս հայտարարությունը։ Նկարների հղումները կհեռացվեն հայտարարությունից։"))return;
-
- try{
-  await deleteDoc(doc(db,"ads",id));
-  favorites=favorites.filter(x=>x!==id);
-  saveFav();
-  msg("Հայտարարությունը ջնջվեց։ Դրա դիտումների հաշվիչն էլ հեռացվեց։");
- }catch(e){
-  msg(errText(e));
- }
-};
-
-window.contactOwner=async id=>{
- if(!currentUser){
-  msg("Կապ հաստատելու համար նախ մուտք գործիր։");
-  openAuth();
-  return;
- }
-
- const a=allAds.find(x=>x.id===id);
- if(!a||a.ownerId===currentUser.uid)return;
-
- if(a.phone){
-  const go=confirm("Հայտարարության մեջ նշված է հեռախոսահամար՝ "+a.phone+"\nԲացել զանգի հավելվածը՞։");
-  if(go){
-   location.href="tel:"+a.phone;
-   return;
-  }
- }
-
- const m=prompt("Գրիր հաղորդագրություն հայտարարության հեղինակին։");
- if(!m?.trim())return;
-
- try{
-  await addDoc(collection(db,"contactRequests"),{
-   adId:id,
-   ownerUid:a.ownerId,
-   requesterUid:currentUser.uid,
-   requesterEmail:currentUser.email||"",
-   message:m.trim(),
-   status:"new",
-   createdAt:serverTimestamp()
-  });
-
-  msg("Հարցումն ուղարկվեց։");
- }catch(e){
-  msg(errText(e));
- }
-};
-
-function stopReq(){
- incomingUnsubscribe?.();
- outgoingUnsubscribe?.();
- incomingUnsubscribe=outgoingUnsubscribe=null;
-}
-
-function startReq(){
- stopReq();
- incomingRequests=[];
- outgoingRequests=[];
-
- if(!currentUser){
-  renderReq();
-  return;
- }
-
- incomingUnsubscribe=onSnapshot(
-  query(collection(db,"contactRequests"),where("ownerUid","==",currentUser.uid)),
-  s=>{
-   incomingRequests=s.docs.map(d=>({
-    id:d.id,...d.data(),direction:"Ստացված"
-   }));
-   renderReq();
-  },
-  e=>$("requestsList").textContent=errText(e)
- );
-
- outgoingUnsubscribe=onSnapshot(
-  query(collection(db,"contactRequests"),where("requesterUid","==",currentUser.uid)),
-  s=>{
-   outgoingRequests=s.docs.map(d=>({
-    id:d.id,...d.data(),direction:"Ուղարկված"
-   }));
-   renderReq();
-  },
-  e=>$("requestsList").textContent=errText(e)
- );
-}
-
-function renderReq(){
- $("messageCount").textContent=
-  incomingRequests.filter(x=>(x.status||"new")==="new").length;
-
- if(!currentUser){
-  $("requestsList").innerHTML='<div class="empty">Հարցումները տեսնելու համար մուտք գործիր։</div>';
-  return;
- }
-
- const arr=[...incomingRequests,...outgoingRequests]
-  .sort((a,b)=>dateSort(b.createdAt)-dateSort(a.createdAt));
-
- $("requestsList").innerHTML=arr.length
-  ?arr.map(x=>`
-   <div class="request">
-    <span class="badge">${x.direction}</span>
-    <p>${esc(x.message)}</p>
-    <div class="meta">Ուղարկող՝ ${esc(x.requesterEmail||"Օգտատեր")}</div>
-    <div class="meta">Հայտարարություն՝ ${esc(allAds.find(a=>a.id===x.adId)?.title||"Հայտարարություն")}</div>
-    <div class="meta">${dateText(x.createdAt)} · ${x.status==="new"?"Չկարդացված":"Կարդացված"}</div>
-    ${x.direction==="Ստացված"&&x.status==="new"
-     ?`<button class="outline small" onclick="markRequestRead('${x.id}')">Նշել որպես կարդացված</button>`
-     :""
-    }
-   </div>
-  `).join("")
-  :'<div class="empty">Դեռ հարցումներ չկան։</div>';
-}
-
-/* Firestore Rules-ում թույլատրված կարգավիճակը "viewed" է։ */
-window.markRequestRead=async id=>{
- if(!currentUser)return;
-
- try{
-  await updateDoc(doc(db,"contactRequests",id),{
-   status:"viewed"
-  });
- }catch(e){
-  msg("Չհաջողվեց նշել որպես կարդացված։ "+errText(e));
- }
-};
-
-function setTab(){
- document.querySelectorAll(".tab").forEach(b=>
-  b.classList.toggle("active",b.dataset.tab===activeTab)
- );
  renderAds();
 }
-
-document.querySelectorAll(".tab").forEach(b=>{
- b.addEventListener("click",()=>{
-  activeTab=b.dataset.tab;
-  setTab();
-  if(activeTab==="requests")renderReq();
- });
+setPersistence(auth,browserLocalPersistence)
+ .then(()=>onAuthStateChanged(auth,handleAuthState))
+ .catch(error=>{
+  console.error("Auth persistence:",error);
+  toast("Մուտքի պահպանումը չհաջողվեց․ փորձիր կրկին մուտք գործել");
+  onAuthStateChanged(auth,handleAuthState);
 });
-
-["searchInput","categoryFilter","placeFilter"].forEach(id=>{
- $(id).addEventListener(id==="searchInput"?"input":"change",renderAds);
-});
-
-document.querySelectorAll(".category-card").forEach(b=>{
- b.addEventListener("click",()=>{
-  $("categoryFilter").value=b.dataset.category;
-
-  document.querySelectorAll(".category-card").forEach(x=>
-   x.classList.toggle("active",x===b)
-  );
-
-  activeTab="all";
-  setTab();
-  $("searchInput").value="";
-  $("adsSection").scrollIntoView({behavior:"smooth"});
- });
-});
-
-$("clearCategory").addEventListener("click",()=>{
- $("categoryFilter").value="";
- document.querySelectorAll(".category-card").forEach(x=>
-  x.classList.remove("active")
- );
- activeTab="all";
- setTab();
-});
-
-onAuthStateChanged(auth,u=>{
- currentUser=u;
- loadFav(u);
- updateAuth();
- loadProfile();
- startAds();
- startReq();
- renderAds();
-});
-
-/* Դիտումների հաշվիչի դիտարկիչ */
-const viewObserver=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   const id=entry.target.dataset.adId;
-
-   if(id){
-    countUniqueView(id);
-    viewObserver.unobserve(entry.target);
-   }
-  }
- });
-},{threshold:0.55});
-
-const adsRoot=$("adsList");
-
-new MutationObserver(()=>{
- adsRoot.querySelectorAll(".ad:not([data-view-observed])").forEach(el=>{
-  const ad=allAds.find(a=>a.id===el.dataset.adId);
-  if(!ad)return;
-
-  el.dataset.viewObserved="1";
-
-  if(currentUser&&ad.ownerId!==currentUser.uid){
-   viewObserver.observe(el);
-  }
- });
-}).observe(adsRoot,{childList:true});
-
+listenAds();
+$("adImages").addEventListener("change",()=>{const files=[...$("adImages").files];$("imagePreview").innerHTML=files.slice(0,10).map(f=>`<img src="${URL.createObjectURL(f)}">`).join("")})
 </script>
 </body>
 </html>
+
+
