@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hy">
 <head>
@@ -5,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b63">
 <meta name="description" content="Օգնիր ինձ՝ Հայաստանի հայտարարությունների, աշխատանքի և ծառայությունների հարթակ։">
-<title>Օգնիր ինձ 5.23 Modern — ամբողջական տարբերակ</title>
+<title>Օգնիր ինձ 5.24 Modern — ամբողջական տարբերակ</title>
 <style>
 :root{--navy:#102b63;--blue:#2563eb;--sky:#eaf2ff;--ink:#17233d;--muted:#68758d;--line:#e5eaf3;--bg:#f4f7fc;--white:#fff;--green:#159b68;--red:#d94747;--shadow:0 12px 34px rgba(24,52,103,.09);--radius:20px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eaf1fb url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85") center/cover fixed;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;position:relative}body:before{content:"";position:fixed;inset:0;background:linear-gradient(135deg,rgba(239,245,255,.88),rgba(224,235,252,.78));z-index:-1;pointer-events:none}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit}.hidden{display:none!important}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}
@@ -49,7 +50,7 @@ footer{text-align:center;color:#8390a5;font-size:12px;padding:10px 0 28px}
 .ad-author{font-size:11px;margin-top:8px;padding-top:7px}.ad-author img,.author-fallback{width:28px;height:28px;flex-basis:28px}
 }
 
-/* 5.23 Modern — նկարները մեծացված են, դասավորությունը մնացել է նույնը */
+/* 5.24 Modern — մանրամասների էջի նկարներն ավելի մեծ են */
 #detailContent{padding:24px}
 #detailContent .detail-layout{
  display:flex;
@@ -119,8 +120,11 @@ footer{text-align:center;color:#8390a5;font-size:12px;padding:10px 0 28px}
  #detailContent .detail-layout{gap:18px}
  #detailContent .detail-gallery{gap:11px}
  #detailContent .detail-gallery img{
+  width:100%;
+  height:min(72vh,650px);
+  max-height:650px;
   aspect-ratio:4/3;
-  max-height:520px;
+  object-fit:contain;
  }
  #detailContent .detail-price{font-size:29px}
  #detailContent h2{font-size:23px;margin:8px 0 14px}
@@ -246,7 +250,7 @@ footer{text-align:center;color:#8390a5;font-size:12px;padding:10px 0 28px}
   </div>
  </section>
 </main>
-<footer class="wrap">© 2026 Օգնիր ինձ • Հայաստանի հայտարարությունների հարթակ • 5.23 Modern</footer>
+<footer class="wrap">© 2026 Օգնիր ինձ • Հայաստանի հայտարարությունների հարթակ • 5.24 Modern</footer>
 <div id="authModal" class="modal-back hidden">
  <div class="modal">
   <div class="close-row"><h3 id="authTitle">Մուտք գործել</h3><button class="btn btn-outline btn-small" onclick="closeAuth()">✕</button></div>
@@ -556,7 +560,7 @@ window.openAdDetails=async id=>{
  countUniqueView(id);
 };
 
-/* 5.23 Modern — հայտարարության մանրամասների նոր դասավորություն */
+/* 5.24 Modern — հայտարարության մանրամասների նոր դասավորություն */
 function renderDetail(a){
  $("detailContent").dataset.adId=a.id;
 
@@ -1016,3 +1020,4 @@ $("adImages").addEventListener("change",()=>{
 </script>
 </body>
 </html>
+
