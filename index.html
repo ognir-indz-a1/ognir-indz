@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b63">
 <meta name="description" content="Օգնիր ինձ՝ Հայաստանի հայտարարությունների, աշխատանքի և ծառայությունների հարթակ։">
-<title>Օգնիր ինձ 5.20 Modern — ամբողջական տարբերակ</title>
+<title>Օգնիր ինձ 5.21 Modern — ամբողջական տարբերակ</title>
 <style>
 :root{--navy:#102b63;--blue:#2563eb;--sky:#eaf2ff;--ink:#17233d;--muted:#68758d;--line:#e5eaf3;--bg:#f4f7fc;--white:#fff;--green:#159b68;--red:#d94747;--shadow:0 12px 34px rgba(24,52,103,.09);--radius:20px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eaf1fb url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85") center/cover fixed;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;position:relative}body:before{content:"";position:fixed;inset:0;background:linear-gradient(135deg,rgba(239,245,255,.88),rgba(224,235,252,.78));z-index:-1;pointer-events:none}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit}.hidden{display:none!important}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}
@@ -39,17 +39,8 @@ footer{text-align:center;color:#8390a5;font-size:12px;padding:10px 0 28px}
 .modal-back{position:fixed;inset:0;background:#0b1838a8;z-index:20;display:grid;place-items:center;padding:16px}.modal{background:rgba(255,255,255,.98);backdrop-filter:blur(14px);border-radius:20px;padding:20px;width:min(440px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 70px #0003}.modal h3{margin:0 0 14px}.modal .field{margin-bottom:10px}.close-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14264a;color:#fff;padding:12px 17px;border-radius:12px;z-index:50;box-shadow:var(--shadow);max-width:90%;text-align:center}
 
 /* Հայտարարությունների քարտերի նկարների ցուցադրումը՝ պահպանված 5.19-ից */
-.ad-img{
- height:auto!important;
- aspect-ratio:4/3;
- background:#edf2fa;
-}
-.ad-img img{
- width:100%;
- height:100%;
- object-fit:contain;
- display:block;
-}
+.ad-img{height:auto!important;aspect-ratio:4/3;background:#edf2fa}
+.ad-img img{width:100%;height:100%;object-fit:contain;display:block}
 
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:18px}.hero-visual{height:220px}.ads-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-layout{grid-template-columns:1fr}.detail-main-image{height:270px}}
 @media(max-width:560px){
@@ -57,40 +48,41 @@ footer{text-align:center;color:#8390a5;font-size:12px;padding:10px 0 28px}
 .ad-author{font-size:11px;margin-top:8px;padding-top:7px}.ad-author img,.author-fallback{width:28px;height:28px;flex-basis:28px}
 }
 
-/* 5.20 Modern — միայն հայտարարության մանրամասների չափերի կարգավորում */
-#detailContent{padding:22px}
-#detailContent .detail-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
-#detailContent .detail-main-image{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:560px;object-fit:contain;border-radius:16px;background:#edf2fa}
-#detailContent .thumbs{display:flex;gap:10px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
-#detailContent .thumbs img{flex:0 0 88px;width:88px;height:72px;object-fit:contain;border-radius:10px;background:#edf2fa;border:2px solid transparent}
+/* 5.21 Modern — հայտարարության մանրամասների հարմարավետ չափեր */
+#detailContent{padding:24px}
+#detailContent .detail-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:26px;align-items:start}
+#detailContent .detail-main-image{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:620px;object-fit:contain;border-radius:18px;background:#edf2fa}
+#detailContent .thumbs{display:flex;gap:10px;overflow-x:auto;margin-top:12px;padding-bottom:5px}
+#detailContent .thumbs img{flex:0 0 82px;width:82px;height:70px;object-fit:contain;border-radius:11px;background:#edf2fa;border:2px solid transparent}
 #detailContent .thumbs img.selected{border-color:var(--blue)}
-#detailContent .detail-price{font-size:29px;line-height:1.25;font-weight:900;margin-bottom:10px}
-#detailContent h2{font-size:24px;line-height:1.35;margin:8px 0 16px}
-#detailContent .detail-info{padding:17px;margin:14px 0;border-radius:15px}
-#detailContent .detail-info p{font-size:15px;line-height:1.6;margin:9px 0}
-#detailContent h3{font-size:18px}
-#detailContent .detail-text{font-size:16px;line-height:1.75;overflow-wrap:anywhere}
-#detailContent .btn{min-height:44px}
+#detailContent .detail-price{font-size:31px;line-height:1.3;font-weight:900;margin-bottom:12px}
+#detailContent h2{font-size:26px;line-height:1.4;margin:9px 0 17px;overflow-wrap:anywhere}
+#detailContent .detail-info{padding:18px;margin:15px 0;border-radius:16px}
+#detailContent .detail-info p{font-size:16px;line-height:1.65;margin:10px 0}
+#detailContent h3{font-size:19px;margin-top:18px}
+#detailContent .detail-text{font-size:17px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+#detailContent .btn{min-height:48px;padding:12px 17px}
+#detailContent .empty{min-height:220px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:#edf2fa}
 
 @media(max-width:800px){
-#detailContent .detail-layout{grid-template-columns:1fr;gap:18px}
-#detailContent .detail-main-image{max-height:480px}
+#detailContent .detail-layout{grid-template-columns:1fr;gap:20px}
+#detailContent .detail-main-image{max-height:500px}
 }
 
 @media(max-width:560px){
-#detailContent.card{padding:15px}
-#detailContent .detail-layout{gap:15px}
-#detailContent .detail-main-image{aspect-ratio:4/3;max-height:340px}
-#detailContent .thumbs{gap:7px;margin-top:9px}
-#detailContent .thumbs img{flex-basis:66px;width:66px;height:58px}
-#detailContent .detail-price{font-size:25px}
-#detailContent h2{font-size:20px;margin:7px 0 12px}
-#detailContent .detail-info{padding:12px;margin:10px 0}
-#detailContent .detail-info p{font-size:14px;margin:7px 0}
-#detailContent h3{font-size:16px}
-#detailContent .detail-text{font-size:14px;line-height:1.65}
-#detailContent .btn{padding:11px 13px;font-size:13px}
-#detailPage .page-head h2{font-size:17px}
+#detailContent.card{padding:17px}
+#detailContent .detail-layout{gap:17px}
+#detailContent .detail-main-image{aspect-ratio:4/3;max-height:390px}
+#detailContent .thumbs{gap:8px;margin-top:10px}
+#detailContent .thumbs img{flex-basis:70px;width:70px;height:60px}
+#detailContent .detail-price{font-size:29px}
+#detailContent h2{font-size:23px;margin:8px 0 14px}
+#detailContent .detail-info{padding:14px;margin:12px 0}
+#detailContent .detail-info p{font-size:15px;line-height:1.65;margin:8px 0}
+#detailContent h3{font-size:18px}
+#detailContent .detail-text{font-size:16px;line-height:1.75}
+#detailContent .btn{flex:1 1 145px;min-height:48px;padding:12px 14px;font-size:14px}
+#detailPage .page-head h2{font-size:18px}
 }
 </style>
 </head>
@@ -202,7 +194,7 @@ footer{text-align:center;color:#8390a5;font-size:12px;padding:10px 0 28px}
   </div>
  </section>
 </main>
-<footer class="wrap">© 2026 Օգնիր ինձ • Հայաստանի հայտարարությունների հարթակ • 5.20 Modern</footer>
+<footer class="wrap">© 2026 Օգնիր ինձ • Հայաստանի հայտարարությունների հարթակ • 5.21 Modern</footer>
 <div id="authModal" class="modal-back hidden">
  <div class="modal">
   <div class="close-row"><h3 id="authTitle">Մուտք գործել</h3><button class="btn btn-outline btn-small" onclick="closeAuth()">✕</button></div>
@@ -222,7 +214,9 @@ footer{text-align:center;color:#8390a5;font-size:12px;padding:10px 0 28px}
   <button class="btn btn-primary" style="width:100%" onclick="sendContactMessage()">Ուղարկել</button>
  </div>
 </div>
-<div id="toast" class="toast hidden"></div><script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+<div id="toast" class="toast hidden"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, updateProfile, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, serverTimestamp, getDoc, setDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -250,7 +244,6 @@ let incomingMessages=[],outgoingMessages=[],userProfile={};
 let returnState={page:"home",adsListOpen:false,search:"",category:"",place:"",tab:"all",scroll:0};
 let selectedEditImages=[];
 
-/* Հրապարակողների պրոֆիլների տվյալներ */
 const cardProfileCache=new Map();
 
 function toast(msg){
@@ -360,7 +353,6 @@ function getFilteredAds(){
  return arr;
 }
 
-/* Բեռնել հրապարակողների անուններն ու նկարները */
 async function loadCardProfiles(arr){
  const ids=[...new Set(arr.map(a=>a.ownerId||a.ownerUid).filter(Boolean))];
 
@@ -398,7 +390,6 @@ async function loadCardProfiles(arr){
  });
 }
 
-/* Հայտարարությունների քարտեր */
 window.renderAds=()=>{
  const grid=$("adsGrid");
  if(!grid)return;
@@ -426,26 +417,18 @@ window.renderAds=()=>{
       ${favorites.has(a.id)?"♥":"♡"}
      </button>
     </div>
-
     <div class="ad-body">
      <div class="ad-title">${escapeHtml(a.title||"Անվերնագիր")}</div>
      <div class="price">${escapeHtml(a.price||"Գինը՝ պայմանագրային")}</div>
-
      <div class="ad-author" data-owner-id="${escapeHtml(ownerId)}">
-      <img class="author-avatar"
-       src="${escapeHtml(photo)}"
-       alt=""
-       style="${photo?"":"display:none"}"
-       onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img class="author-avatar" src="${escapeHtml(photo)}" alt="" style="${photo?"":"display:none"}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
       <span class="author-fallback" style="${photo?"display:none":""}">👤</span>
       <span class="author-name">${escapeHtml(name)}</span>
      </div>
-
      <div class="ad-meta">
       <span>📍 ${escapeHtml(a.place||"")}</span>
       <span>${escapeHtml(a.category||"")}</span>
      </div>
-
      <div class="ad-meta">
       <span>👁 ${Number(a.views||0)} դիտում</span>
       <span>${mine?"Իմ հայտարարությունը":"Դիտել →"}</span>
@@ -520,7 +503,6 @@ window.openAdDetails=async id=>{
  countUniqueView(id);
 };
 
-/* Հայտարարության մանրամասներ՝ առանց հրապարակողի տվյալների և վայրի */
 function renderDetail(a){
  $("detailContent").dataset.adId=a.id;
 
@@ -542,7 +524,6 @@ function renderDetail(a){
       src="${escapeHtml(first)}"
       alt="${escapeHtml(a.title||"Հայտարարության նկար")}">
     `:'<div class="empty" style="height:190px">Նկար չի ավելացվել</div>'}
-
     <div class="thumbs">
      ${imgs.map((x,i)=>`
       <img class="${i===0?"selected":""}"
@@ -551,38 +532,19 @@ function renderDetail(a){
      `).join("")}
     </div>
    </div>
-
    <div>
-    <div class="detail-price">
-     ${escapeHtml(a.price||"Գինը՝ պայմանագրային")}
-    </div>
-
-    <h2 style="margin:8px 0 12px">
-     ${escapeHtml(a.title||"")}
-    </h2>
-
+    <div class="detail-price">${escapeHtml(a.price||"Գինը՝ պայմանագրային")}</div>
+    <h2 style="margin:8px 0 12px">${escapeHtml(a.title||"")}</h2>
     <div class="detail-info">
      <p>📂 <b>Բաժին՝</b> ${escapeHtml(a.category||"Չնշված")}</p>
      <p>👁 <b>Դիտումներ՝</b> ${Number(a.views||0)}</p>
      ${a.phone?`<p>☎ <b>Հեռախոս՝</b> ${escapeHtml(a.phone)}</p>`:""}
     </div>
-
     <h3 style="margin:12px 0 7px">Նկարագրություն</h3>
-
-    <div class="detail-text">
-     ${escapeHtml(a.description||"Նկարագրություն չկա")}
-    </div>
-
+    <div class="detail-text">${escapeHtml(a.description||"Նկարագրություն չկա")}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-     <button class="btn btn-primary" onclick="contactOwner('${a.id}')">
-      Կապ հաստատել
-     </button>
-
-     <button class="btn btn-outline"
-      onclick="toggleFavorite('${a.id}');renderDetail(publishedAds.find(x=>x.id==='${a.id}'))">
-      ${favorites.has(a.id)?"♥ Ընտրված է":"♡ Ընտրել"}
-     </button>
-
+     <button class="btn btn-primary" onclick="contactOwner('${a.id}')">Կապ հաստատել</button>
+     <button class="btn btn-outline" onclick="toggleFavorite('${a.id}');renderDetail(publishedAds.find(x=>x.id==='${a.id}'))">${favorites.has(a.id)?"♥ Ընտրված է":"♡ Ընտրել"}</button>
      ${mine?`
       <button class="btn btn-soft" onclick="editAd('${a.id}')">Խմբագրել</button>
       <button class="btn btn-danger" onclick="deleteAd('${a.id}')">Ջնջել</button>
@@ -605,7 +567,6 @@ window.openAddPage=()=>{
   openAuth();
   return;
  }
-
  saveReturnState();
  editingAdId=null;
  $("adForm").reset();
@@ -619,11 +580,9 @@ window.openAddPage=()=>{
 window.editAd=id=>{
  const a=publishedAds.find(x=>x.id===id);
  if(!a||!currentUser)return;
-
  saveReturnState();
  editingAdId=id;
  selectedEditImages=(a.images||[]).map(x=>typeof x==="string"?{url:x}:x);
-
  $("formHeading").textContent="Խմբագրել հայտարարությունը";
  $("saveAdBtn").textContent="Պահպանել փոփոխությունները";
  $("adTitle").value=a.title||"";
@@ -633,55 +592,35 @@ window.editAd=id=>{
  $("adPhone").value=a.phone||"";
  $("adDescription").value=a.description||"";
  $("imagePreview").innerHTML=selectedEditImages.map(x=>`<img src="${escapeHtml(x.url)}">`).join("");
-
  showPage("add");
 };
 
-/* Cloudinary նկարների վերբեռնում */
 async function uploadImages(files){
  if(files.length>10)throw Error("Կարելի է ընտրել առավելագույնը 10 նկար");
-
  const result=[];
-
  for(const file of files){
   if(!file.type.startsWith("image/"))continue;
   if(file.size>5*1024*1024)throw Error("Յուրաքանչյուր նկարը պետք է լինի մինչև 5 ՄԲ");
-
   const fd=new FormData();
   fd.append("file",file);
   fd.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
-
-  const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,{
-   method:"POST",
-   body:fd
-  });
-
+  const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,{method:"POST",body:fd});
   const data=await r.json();
-
   if(!r.ok)throw Error(data.error?.message||"Նկարի վերբեռնումը չհաջողվեց");
-
   result.push({url:data.secure_url,publicId:data.public_id});
  }
-
  return result;
 }
 
 window.saveAd=async e=>{
  e.preventDefault();
-
- if(!currentUser){
-  toast("Նախ մուտք գործիր");
-  return;
- }
-
+ if(!currentUser){toast("Նախ մուտք գործիր");return;}
  const btn=$("saveAdBtn");
  btn.disabled=true;
  btn.textContent="Պահպանվում է...";
-
  try{
   const newImages=await uploadImages([...$("adImages").files]);
   const images=[...selectedEditImages,...newImages];
-
   const data={
    title:$("adTitle").value.trim(),
    category:$("adCategory").value,
@@ -692,7 +631,6 @@ window.saveAd=async e=>{
    images,
    updatedAt:serverTimestamp()
   };
-
   if(editingAdId){
    await updateDoc(doc(db,"ads",editingAdId),data);
    toast("Հայտարարությունը թարմացվեց");
@@ -707,18 +645,15 @@ window.saveAd=async e=>{
     status:"published",
     createdAt:serverTimestamp()
    });
-
    await addDoc(collection(db,"ads"),data);
    toast("Հայտարարությունը հրապարակվեց");
   }
-
   adsListOpen=true;
   $("adsSection").classList.remove("hidden");
   $("adsButtonTitle").textContent="Թաքցնել հայտարարությունները";
   activeTab="all";
   showPage("home");
   renderAds();
-
  }catch(err){
   console.error(err);
   toast("Չհաջողվեց պահպանել․ "+(err.message||"Ստուգիր կապը կամ Firestore Rules-ը"));
@@ -730,12 +665,9 @@ window.saveAd=async e=>{
 
 window.deleteAd=async id=>{
  if(!currentUser)return;
-
  const a=publishedAds.find(x=>x.id===id);
  if(!a)return;
-
  if(!confirm("Ջնջե՞լ այս հայտարարությունը։"))return;
-
  try{
   await deleteDoc(doc(db,"ads",id));
   toast("Հայտարարությունը ջնջվեց");
@@ -748,43 +680,31 @@ window.deleteAd=async id=>{
 window.contactOwner=id=>{
  const a=publishedAds.find(x=>x.id===id);
  if(!a)return;
-
  if(!currentUser){
   toast("Կապ հաստատելու համար մուտք գործիր");
   openAuth();
   return;
  }
-
  if(a.ownerId===currentUser.uid||a.ownerUid===currentUser.uid){
   toast("Սա քո հայտարարությունն է");
   return;
  }
-
  contactAd=a;
  $("contactAdTitle").textContent=a.title||"";
  $("contactMessage").value="";
-
  if(a.phone&&confirm("Հեղինակը նշել է հեռախոսահամար։ Բացե՞լ զանգը։")){
   location.href="tel:"+a.phone;
   return;
  }
-
  $("contactModal").classList.remove("hidden");
 };
 
-window.closeContact=()=>{
- $("contactModal").classList.add("hidden");
-};
+window.closeContact=()=>{$("contactModal").classList.add("hidden");};
 
 window.sendContactMessage=async()=>{
  if(!currentUser||!contactAd)return;
-
  const message=$("contactMessage").value.trim();
- if(!message){
-  toast("Գրիր հաղորդագրությունը");
-  return;
- }
-
+ if(!message){toast("Գրիր հաղորդագրությունը");return;}
  try{
   await addDoc(collection(db,"contactRequests"),{
    adId:contactAd.id,
@@ -797,7 +717,6 @@ window.sendContactMessage=async()=>{
    status:"unread",
    createdAt:serverTimestamp()
   });
-
   closeContact();
   toast("Հաղորդագրությունն ուղարկվեց");
  }catch(e){
@@ -807,10 +726,7 @@ window.sendContactMessage=async()=>{
 };
 
 window.openMessages=()=>{
- if(!currentUser){
-  openAuth();
-  return;
- }
+ if(!currentUser){openAuth();return;}
  saveReturnState();
  showPage("messages");
  renderMessages();
@@ -826,19 +742,12 @@ window.showMessageTab=tab=>{
 function renderMessages(){
  const list=$("messagesList");
  const items=messageTab==="incoming"?incomingMessages:outgoingMessages;
-
- if(!items.length){
-  list.innerHTML='<div class="empty">Հաղորդագրություններ դեռ չկան։</div>';
-  return;
- }
-
+ if(!items.length){list.innerHTML='<div class="empty">Հաղորդագրություններ դեռ չկան։</div>';return;}
  list.innerHTML=items.map(m=>`
   <div class="message-item ${m.status==="unread"?"unread":""}">
    <div class="message-top">
     <b>${messageTab==="incoming"?"Ուղարկող՝ "+escapeHtml(m.fromEmail||"Օգտատեր"):"Ստացող՝ "+escapeHtml(m.toEmail||"Օգտատեր")}</b>
-    <span class="badge ${m.status==="unread"?"unread":""}">
-     ${m.status==="unread"?"Չկարդացված":m.status==="viewed"?"Կարդացված":"Ուղարկված"}
-    </span>
+    <span class="badge ${m.status==="unread"?"unread":""}">${m.status==="unread"?"Չկարդացված":m.status==="viewed"?"Կարդացված":"Ուղարկված"}</span>
    </div>
    <p><b>Հայտարարություն՝</b> ${escapeHtml(m.adTitle||"")}</p>
    <p>${escapeHtml(m.message||"")}</p>
@@ -851,50 +760,36 @@ window.markRequestRead=async id=>{
  try{
   await updateDoc(doc(db,"contactRequests",id),{status:"viewed"});
   toast("Նշվեց որպես կարդացված");
- }catch(e){
-  toast("Չհաջողվեց փոխել կարգավիճակը։ Ստուգիր Firestore Rules-ը։");
- }
+ }catch(e){toast("Չհաջողվեց փոխել կարգավիճակը։ Ստուգիր Firestore Rules-ը։");}
 };
 
 function listenMessages(){
  if(unsubIncoming)unsubIncoming();
  if(unsubOutgoing)unsubOutgoing();
  if(!currentUser)return;
-
  unsubIncoming=onSnapshot(
   query(collection(db,"contactRequests"),where("toUid","==",currentUser.uid)),
   snap=>{
-   incomingMessages=snap.docs.map(d=>({id:d.id,...d.data()}))
-    .sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-
+   incomingMessages=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
    const n=incomingMessages.filter(m=>m.status==="unread").length;
    $("unreadTop").textContent=n;
    renderMessages();
   },
-  err=>{
-   console.error("incoming messages",err);
-   toast("Ստացված հաղորդագրությունները բեռնել չհաջողվեց․ ստուգիր Firestore Rules-ը");
-  }
+  err=>{console.error("incoming messages",err);toast("Ստացված հաղորդագրությունները բեռնել չհաջողվեց․ ստուգիր Firestore Rules-ը");}
  );
-
  unsubOutgoing=onSnapshot(
   query(collection(db,"contactRequests"),where("fromUid","==",currentUser.uid)),
   snap=>{
-   outgoingMessages=snap.docs.map(d=>({id:d.id,...d.data()}))
-    .sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+   outgoingMessages=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
    renderMessages();
   },
-  err=>{
-   console.error("outgoing messages",err);
-   toast("Ուղարկված հաղորդագրությունները բեռնել չհաջողվեց․ ստուգիր Firestore Rules-ը");
-  }
+  err=>{console.error("outgoing messages",err);toast("Ուղարկված հաղորդագրությունները բեռնել չհաջողվեց․ ստուգիր Firestore Rules-ը");}
  );
-};
+}
 
 /* Պրոֆիլ */
 window.openProfile=()=>{
  if(!currentUser)return;
-
  saveReturnState();
  $("profileEmail").textContent=currentUser.email||"";
  $("profileName").textContent=userProfile.displayName||currentUser.displayName||"";
@@ -905,94 +800,53 @@ window.openProfile=()=>{
 
 window.saveProfileName=async()=>{
  if(!currentUser)return;
-
  const name=$("profileDisplayName").value.trim();
-
  try{
-  await setDoc(doc(db,"userProfiles",currentUser.uid),{
-   displayName:name,
-   updatedAt:serverTimestamp()
-  },{merge:true});
-
+  await setDoc(doc(db,"userProfiles",currentUser.uid),{displayName:name,updatedAt:serverTimestamp()},{merge:true});
   await updateProfile(currentUser,{displayName:name});
-
   userProfile.displayName=name;
   cardProfileCache.set(currentUser.uid,{...userProfile});
-
   $("profileName").textContent=name;
   renderAds();
-
   toast("Անունը պահպանվեց");
- }catch(e){
-  console.error(e);
-  toast("Չհաջողվեց պահպանել անունը");
- }
+ }catch(e){console.error(e);toast("Չհաջողվեց պահպանել անունը");}
 };
 
 window.uploadProfilePhoto=async()=>{
  if(!currentUser)return;
-
  const file=$("profilePhotoInput").files[0];
-
- if(!file){
-  toast("Նախ ընտրիր նկար");
-  return;
- }
-
+ if(!file){toast("Նախ ընտրիր նկար");return;}
  try{
   const [img]=await uploadImages([file]);
-
-  await setDoc(doc(db,"userProfiles",currentUser.uid),{
-   photoURL:img.url,
-   updatedAt:serverTimestamp()
-  },{merge:true});
-
+  await setDoc(doc(db,"userProfiles",currentUser.uid),{photoURL:img.url,updatedAt:serverTimestamp()},{merge:true});
   userProfile.photoURL=img.url;
   cardProfileCache.set(currentUser.uid,{...userProfile});
-
   $("profileImage").src=img.url;
   renderAds();
-
   toast("Պրոֆիլի նկարը փոխվեց");
- }catch(e){
-  console.error(e);
-  toast("Նկարը չվերբեռնվեց․ "+e.message);
- }
+ }catch(e){console.error(e);toast("Նկարը չվերբեռնվեց․ "+e.message);}
 };
 
 function listenProfile(){
  if(unsubProfile)unsubProfile();
  if(!currentUser)return;
-
- unsubProfile=onSnapshot(
-  doc(db,"userProfiles",currentUser.uid),
-  snap=>{
-   userProfile=snap.exists()?snap.data():{};
-
-   cardProfileCache.set(currentUser.uid,{...userProfile});
-
-   $("profileName").textContent=userProfile.displayName||currentUser.displayName||"";
-   $("profileImage").src=userProfile.photoURL||currentUser.photoURL||"https://placehold.co/100x100?text=User";
-
-   renderAds();
-  }
- );
+ unsubProfile=onSnapshot(doc(db,"userProfiles",currentUser.uid),snap=>{
+  userProfile=snap.exists()?snap.data():{};
+  cardProfileCache.set(currentUser.uid,{...userProfile});
+  $("profileName").textContent=userProfile.displayName||currentUser.displayName||"";
+  $("profileImage").src=userProfile.photoURL||currentUser.photoURL||"https://placehold.co/100x100?text=User";
+  renderAds();
+ });
 }
 
 /* Մուտք և գրանցում */
-window.openAuth=()=>{
- $("authModal").classList.remove("hidden");
-};
-
-window.closeAuth=()=>{
- $("authModal").classList.add("hidden");
-};
+window.openAuth=()=>{$("authModal").classList.remove("hidden");};
+window.closeAuth=()=>{$("authModal").classList.add("hidden");};
 
 let authMode="login";
 
 window.setAuthMode=mode=>{
  authMode=mode;
-
  $("authTitle").textContent=mode==="login"?"Մուտք գործել":"Գրանցում";
  $("authName").classList.toggle("hidden",mode!=="register");
  $("loginModeBtn").classList.toggle("active",mode==="login");
@@ -1004,93 +858,57 @@ window.submitAuth=async()=>{
  const email=$("authEmail").value.trim();
  const pass=$("authPassword").value;
  const name=$("authName").value.trim();
-
- if(!email||!pass){
-  toast("Լրացրու էլ. փոստն ու գաղտնաբառը");
-  return;
- }
-
+ if(!email||!pass){toast("Լրացրու էլ. փոստն ու գաղտնաբառը");return;}
  try{
   if(authMode==="register"){
    const cred=await createUserWithEmailAndPassword(auth,email,pass);
-
    if(name)await updateProfile(cred.user,{displayName:name});
-
-   await setDoc(doc(db,"userProfiles",cred.user.uid),{
-    displayName:name,
-    createdAt:serverTimestamp()
-   },{merge:true});
-
+   await setDoc(doc(db,"userProfiles",cred.user.uid),{displayName:name,createdAt:serverTimestamp()},{merge:true});
    toast("Գրանցումը հաջողվեց");
   }else{
    await signInWithEmailAndPassword(auth,email,pass);
    toast("Մուտքը հաջողվեց");
   }
-
   closeAuth();
- }catch(e){
-  toast("Մուտքի սխալ․ "+(e.code||e.message));
- }
+ }catch(e){toast("Մուտքի սխալ․ "+(e.code||e.message));}
 };
 
 window.resetPassword=async()=>{
  const email=$("authEmail").value.trim();
-
- if(!email){
-  toast("Նախ գրիր էլ. փոստի հասցեն");
-  return;
- }
-
- try{
-  await sendPasswordResetEmail(auth,email);
-  toast("Վերականգնման նամակն ուղարկվեց");
- }catch(e){
-  toast("Չհաջողվեց ուղարկել նամակը");
- }
+ if(!email){toast("Նախ գրիր էլ. փոստի հասցեն");return;}
+ try{await sendPasswordResetEmail(auth,email);toast("Վերականգնման նամակն ուղարկվեց");}
+ catch(e){toast("Չհաջողվեց ուղարկել նամակը");}
 };
 
 window.logout=async()=>{
- try{
-  await signOut(auth);
-  toast("Դուրս եկար հաշվից");
- }catch(e){
-  toast("Չհաջողվեց դուրս գալ");
- }
+ try{await signOut(auth);toast("Դուրս եկար հաշվից");}
+ catch(e){toast("Չհաջողվեց դուրս գալ");}
 };
 
 /* Firebase հայտարարությունների թարմացում */
 function listenAds(){
  if(unsubAds)unsubAds();
-
  unsubAds=onSnapshot(
   collection(db,"ads"),
   snap=>{
    allAds=snap.docs.map(d=>({id:d.id,...d.data()}));
-
-   publishedAds=allAds.filter(isPublished)
-    .sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-
+   publishedAds=allAds.filter(isPublished).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
    updateCounts();
    updatePlaces();
    renderAds();
-
    if(currentPage==="detail"&&detailAdId){
     const updated=publishedAds.find(a=>a.id===detailAdId);
     if(updated)renderDetail(updated);
     else backToHome();
    }
   },
-  err=>{
-   console.error(err);
-   toast("Հայտարարությունները բեռնել չհաջողվեց։ Ստուգիր Firestore Rules-ը։");
-  }
+  err=>{console.error(err);toast("Հայտարարությունները բեռնել չհաջողվեց։ Ստուգիր Firestore Rules-ը։");}
  );
 }
 
 function handleAuthState(user){
  currentUser=user;
  setHeader();
-
  if(user){
   listenMessages();
   listenProfile();
@@ -1098,17 +916,14 @@ function handleAuthState(user){
   if(unsubIncoming)unsubIncoming();
   if(unsubOutgoing)unsubOutgoing();
   if(unsubProfile)unsubProfile();
-
   incomingMessages=[];
   outgoingMessages=[];
   userProfile={};
   $("unreadTop").textContent="0";
  }
-
  renderAds();
 }
 
-/* Հիշել մուտքը և գործարկել կայքը */
 setPersistence(auth,browserLocalPersistence)
  .then(()=>onAuthStateChanged(auth,handleAuthState))
  .catch(error=>{
@@ -1121,12 +936,10 @@ listenAds();
 
 $("adImages").addEventListener("change",()=>{
  const files=[...$("adImages").files];
-
  $("imagePreview").innerHTML=files.slice(0,10)
   .map(f=>`<img src="${URL.createObjectURL(f)}">`)
   .join("");
 });
-
 </script>
 </body>
 </html>
