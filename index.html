@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hy">
 <head>
@@ -5,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b63">
 <meta name="description" content="Օգնիր ինձ՝ Հայաստանի հայտարարությունների, աշխատանքի և ծառայությունների հարթակ։">
-<title>Օգնիր ինձ 5.26 Modern</title>
+<title>Օգնիր ինձ 5.27 Modern</title>
 <style>
 :root{--navy:#102b63;--blue:#2563eb;--sky:#eaf2ff;--ink:#17233d;--muted:#68758d;--line:#e5eaf3;--bg:#f4f7fc;--white:#fff;--green:#159b68;--red:#d94747;--shadow:0 12px 34px rgba(24,52,103,.09);--radius:20px}
 *{box-sizing:border-box}
@@ -272,6 +273,41 @@ header{padding-top:13px}
  .viewer-prev{left:4px}
  .viewer-next{right:4px}
 }
+
+/* 5.27 — Հայտարարության կիսվելու կոճակներ */
+.share-actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-top:18px;
+ padding:15px;
+ background:#f1f6ff;
+ border:1px solid #dce8fa;
+ border-radius:15px;
+}
+.share-title{
+ width:100%;
+ font-size:15px;
+ font-weight:850;
+ color:#17366e;
+}
+.share-btn{
+ flex:1 1 125px;
+ min-height:43px;
+ padding:10px;
+ border-radius:11px;
+ font-weight:750;
+ color:#fff;
+}
+.share-whatsapp{background:#159b68}
+.share-facebook{background:#1877f2}
+.share-messenger{background:#087cff}
+.share-telegram{background:#229ed9}
+.share-copy{background:#173f88}
+.share-btn:active{transform:scale(.98)}
+@media(max-width:560px){
+ .share-btn{flex:1 1 120px;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -360,7 +396,7 @@ header{padding-top:13px}
 <div style="margin-top:15px"><label class="label">Անուն</label><input id="profileDisplayName" class="field" maxlength="60" placeholder="Քո անունը"><button class="btn btn-outline" style="margin-top:10px" onclick="saveProfileName()">Պահպանել անունը</button></div>
 </div></section>
 </main>
-<footer class="wrap">© 2026 Օգնիր ինձ • Հայաստանի հայտարարությունների հարթակ • 5.26 Modern</footer>
+<footer class="wrap">© 2026 Օգնիր ինձ • Հայաստանի հայտարարությունների հարթակ • 5.27 Modern</footer>
 <div id="authModal" class="modal-back hidden"><div class="modal"><div class="close-row"><h3 id="authTitle">Մուտք գործել</h3><button class="btn btn-outline btn-small" onclick="closeAuth()">✕</button></div><div class="tabs"><button id="loginModeBtn" class="tab active" onclick="setAuthMode('login')">Մուտք</button><button id="registerModeBtn" class="tab" onclick="setAuthMode('register')">Գրանցում</button></div><input id="authName" class="field hidden" placeholder="Անուն"><input id="authEmail" class="field" type="email" placeholder="Էլ. փոստ" autocomplete="email"><input id="authPassword" class="field" type="password" placeholder="Գաղտնաբառ" autocomplete="current-password"><button class="btn btn-primary" style="width:100%" id="authSubmitBtn" onclick="submitAuth()">Մուտք գործել</button><button class="btn btn-outline" style="width:100%;margin-top:8px" onclick="resetPassword()">Մոռացե՞լ եք գաղտնաբառը</button></div></div>
 <div id="contactModal" class="modal-back hidden"><div class="modal"><div class="close-row"><h3>Կապ հաստատել</h3><button class="btn btn-outline btn-small" onclick="closeContact()">✕</button></div><p class="small muted" id="contactAdTitle"></p><textarea id="contactMessage" class="field" placeholder="Գրիր հաղորդագրություն..." maxlength="500"></textarea><button class="btn btn-primary" style="width:100%" onclick="sendContactMessage()">Ուղարկել</button></div></div>
 <div id="toast" class="toast hidden"></div>
@@ -374,7 +410,8 @@ header{padding-top:13px}
  <div id="viewerCounter" class="viewer-counter"></div>
 </div>
 
-<script type="module">import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,updateProfile,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collection,doc,addDoc,updateDoc,deleteDoc,onSnapshot,query,where,serverTimestamp,getDoc,setDoc,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -544,7 +581,27 @@ function saveReturnState(){
  };
 }
 
+/* 5.27 — Մաքրել հայտարարության հղումը գլխավոր էջ վերադառնալիս */
+
+function clearAdUrl(){
+ try{
+  const url=new URL(window.location.href);
+  url.searchParams.delete("ad");
+
+  history.replaceState(
+   {page:"home"},
+   "",
+   url.pathname+url.search+url.hash
+  );
+ }catch(e){
+  console.warn("URL update:",e);
+ }
+}
+
 window.backToHome=()=>{
+ clearAdUrl();
+ detailAdId=null;
+
  showPage("home");
 
  adsListOpen=returnState.adsListOpen;
@@ -860,6 +917,116 @@ async function countUniqueView(id){
  }
 }
 
+/* 5.27 — Հայտարարության ուղիղ հղում */
+
+function getAdShareUrl(id){
+ const url=new URL(window.location.href);
+
+ url.search="";
+ url.hash="";
+ url.searchParams.set("ad",id);
+
+ return url.toString();
+}
+
+window.copyAdLink=async id=>{
+ const url=getAdShareUrl(id);
+
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(url);
+  }else{
+   const ta=document.createElement("textarea");
+   ta.value=url;
+   ta.style.position="fixed";
+   ta.style.opacity="0";
+   document.body.appendChild(ta);
+   ta.select();
+
+   const copied=document.execCommand("copy");
+   ta.remove();
+
+   if(!copied)throw Error("Copy failed");
+  }
+
+  toast("Հայտարարության հղումը պատճենվեց");
+
+ }catch(e){
+  console.error("Copy link:",e);
+  toast("Չհաջողվեց պատճենել հղումը։ Փորձիր կրկին։");
+ }
+};
+
+/* Համընդհանուր կիսվել */
+
+window.shareAd=async id=>{
+ const a=publishedAds.find(x=>x.id===id);
+ if(!a)return;
+
+ const url=getAdShareUrl(id);
+ const title=a.title||"Հայտարարություն";
+
+ if(navigator.share){
+  try{
+   await navigator.share({
+    title:title,
+    text:title+" — Օգնիր ինձ",
+    url:url
+   });
+  }catch(e){
+   if(e.name!=="AbortError"){
+    console.error(e);
+    toast("Կիսվելը չհաջողվեց");
+   }
+  }
+ }else{
+  await window.copyAdLink(id);
+ }
+};
+
+/* Կիսվել առանձին հարթակներում */
+
+window.shareAdTo=(platform,id)=>{
+ const a=publishedAds.find(x=>x.id===id);
+ if(!a)return;
+
+ const rawUrl=getAdShareUrl(id);
+ const url=encodeURIComponent(rawUrl);
+ const text=encodeURIComponent(
+  (a.title||"Հայտարարություն")+" — Օգնիր ինձ"
+ );
+
+ let target="";
+
+ if(platform==="whatsapp"){
+  target=`https://wa.me/?text=${text}%20${url}`;
+ }
+
+ if(platform==="telegram"){
+  target=`https://t.me/share/url?url=${url}&text=${text}`;
+ }
+
+ if(platform==="facebook"){
+  target=`https://www.facebook.com/sharer/sharer.php?u=${url}`;
+ }
+
+ if(platform==="messenger"){
+  target=`fb-messenger://share/?link=${url}`;
+ }
+
+ if(!target)return;
+
+ const opened=window.open(
+  target,
+  "_blank",
+  "noopener,noreferrer"
+ );
+
+ if(!opened&&platform==="messenger"){
+  toast("Messenger-ը բացելու համար փորձիր հեռախոսի Messenger հավելվածը։");
+ }
+};
+
 /* Հայտարարության մանրամասներ */
 
 window.openAdDetails=async id=>{
@@ -869,6 +1036,17 @@ window.openAdDetails=async id=>{
  if(!a)return;
 
  detailAdId=id;
+
+ const url=new URL(window.location.href);
+ url.search="";
+ url.hash="";
+ url.searchParams.set("ad",id);
+
+ history.pushState(
+  {page:"detail",adId:id},
+  "",
+  url.toString()
+ );
 
  renderDetail(a);
  showPage("detail");
@@ -955,10 +1133,91 @@ function renderDetail(a){
      }
 
     </div>
+
+    <!-- 5.27 Կիսվելու կոճակներ -->
+
+    <div class="share-actions">
+     <div class="share-title">📤 Կիսվել հայտարարությամբ</div>
+
+     <button class="share-btn share-whatsapp"
+      onclick="shareAdTo('whatsapp','${a.id}')">
+      WhatsApp
+     </button>
+
+     <button class="share-btn share-facebook"
+      onclick="shareAdTo('facebook','${a.id}')">
+      Facebook
+     </button>
+
+     <button class="share-btn share-messenger"
+      onclick="shareAdTo('messenger','${a.id}')">
+      Messenger
+     </button>
+
+     <button class="share-btn share-telegram"
+      onclick="shareAdTo('telegram','${a.id}')">
+      Telegram
+     </button>
+
+     <button class="share-btn share-copy"
+      onclick="copyAdLink('${a.id}')">
+      🔗 Պատճենել հղումը
+     </button>
+    </div>
+
    </div>
   </div>
  `;
 }
+
+/* 5.27 — Բացված հղումով համապատասխան հայտարարությունը ցուցադրել */
+
+let lastDeepLinkId="";
+
+function openAdFromUrl(){
+ const id=new URLSearchParams(location.search).get("ad");
+
+ if(!id)return;
+
+ const a=publishedAds.find(x=>x.id===id);
+
+ if(!a)return;
+
+ if(
+  currentPage==="detail"&&
+  detailAdId===id
+ ){
+  return;
+ }
+
+ lastDeepLinkId=id;
+ detailAdId=id;
+
+ renderDetail(a);
+ showPage("detail");
+
+ countUniqueView(id);
+}
+
+/* Հեռախոսի Back կոճակով էջերի կառավարում */
+
+window.addEventListener("popstate",()=>{
+ const id=new URLSearchParams(location.search).get("ad");
+
+ if(id){
+  const a=publishedAds.find(x=>x.id===id);
+
+  if(a){
+   detailAdId=id;
+   renderDetail(a);
+   showPage("detail");
+   return;
+  }
+ }
+
+ detailAdId=null;
+ showPage("home");
+});
 
 /* Նկարների նախադիտում */
 
@@ -1310,7 +1569,7 @@ window.closeContact=()=>{
  $("contactModal").classList.add("hidden");
 };
 
-/* 5.26 FIX — Հաղորդագրություն ուղարկել */
+/* Հաղորդագրություն ուղարկել */
 
 window.sendContactMessage=async()=>{
  if(!currentUser||!contactAd)return;
@@ -1389,7 +1648,7 @@ window.showMessageTab=tab=>{
  renderMessages();
 };
 
-/* 5.26 FIX — Հաղորդագրությունների ցուցադրում */
+/* Հաղորդագրությունների ցուցադրում */
 
 function renderMessages(){
  const list=$("messagesList");
@@ -1479,7 +1738,7 @@ window.markRequestRead=async id=>{
  }
 };
 
-/* 5.26 FIX — Ստացված և ուղարկված հաղորդագրությունների բեռնում */
+/* Ստացված և ուղարկված հաղորդագրությունների բեռնում */
 
 function listenMessages(){
  if(unsubIncoming)unsubIncoming();
@@ -1828,6 +2087,9 @@ function listenAds(){
      backToHome();
     }
    }
+
+   /* 5.27 — Ստուգել՝ արդյոք բացված հղումը հայտարարության է տանում */
+   openAdFromUrl();
   },
 
   err=>{
@@ -1883,3 +2145,4 @@ listenAds();
 </script>
 </body>
 </html>
+
