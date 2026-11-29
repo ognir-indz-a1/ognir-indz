@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b63">
 <meta name="description" content="Օգնիր ինձ՝ Հայաստանի հայտարարությունների, աշխատանքի և ծառայությունների հարթակ։">
-<title>Օգնիր ինձ 5.18 Modern — ամբողջական տարբերակ</title>
+<title>Օգնիր ինձ 5.20 Modern — ամբողջական տարբերակ</title>
 <style>
 :root{--navy:#102b63;--blue:#2563eb;--sky:#eaf2ff;--ink:#17233d;--muted:#68758d;--line:#e5eaf3;--bg:#f4f7fc;--white:#fff;--green:#159b68;--red:#d94747;--shadow:0 12px 34px rgba(24,52,103,.09);--radius:20px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eaf1fb url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85") center/cover fixed;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;position:relative}body:before{content:"";position:fixed;inset:0;background:linear-gradient(135deg,rgba(239,245,255,.88),rgba(224,235,252,.78));z-index:-1;pointer-events:none}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit}.hidden{display:none!important}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}
@@ -37,11 +37,60 @@ main{padding:22px 0 48px}.card{background:rgba(255,255,255,.94);backdrop-filter:
 .auth-row{display:flex;gap:9px;flex-wrap:wrap}.message-item{border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0;background:#fff}.message-item.unread{border-left:4px solid var(--blue);background:#f7faff}.message-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#eaf2ff;color:#194d9e;font-size:11px;font-weight:800}.badge.unread{background:#fff0d9;color:#965b00}
 footer{text-align:center;color:#8390a5;font-size:12px;padding:10px 0 28px}
 .modal-back{position:fixed;inset:0;background:#0b1838a8;z-index:20;display:grid;place-items:center;padding:16px}.modal{background:rgba(255,255,255,.98);backdrop-filter:blur(14px);border-radius:20px;padding:20px;width:min(440px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 70px #0003}.modal h3{margin:0 0 14px}.modal .field{margin-bottom:10px}.close-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14264a;color:#fff;padding:12px 17px;border-radius:12px;z-index:50;box-shadow:var(--shadow);max-width:90%;text-align:center}
+
+/* Հայտարարությունների քարտերի նկարների ցուցադրումը՝ պահպանված 5.19-ից */
+.ad-img{
+ height:auto!important;
+ aspect-ratio:4/3;
+ background:#edf2fa;
+}
+.ad-img img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ display:block;
+}
+
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:18px}.hero-visual{height:220px}.ads-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-layout{grid-template-columns:1fr}.detail-main-image{height:270px}}
 @media(max-width:560px){
 .wrap{width:min(100% - 20px,1120px)}header{padding-top:13px}.brand{font-size:19px}.hero{padding-top:22px;gap:15px}.hero-visual{height:185px;border-radius:19px}.hero-stamp{left:10px;bottom:10px;padding:8px 11px;font-size:12px}.main-actions{grid-template-columns:1fr}.action-card{min-height:80px}.grid-cats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.ads-grid{grid-template-columns:1fr 1fr;gap:9px}.ad-img{height:130px}.ad-body{padding:10px}.ad-title{font-size:14px}.price{font-size:16px}.card{padding:14px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.detail-main-image{height:230px}
 .ad-author{font-size:11px;margin-top:8px;padding-top:7px}.ad-author img,.author-fallback{width:28px;height:28px;flex-basis:28px}
-#detailContent.card{padding:12px}#detailContent .detail-layout{gap:10px}#detailContent .detail-main-image{height:190px}#detailContent .thumbs img{width:58px;height:50px}#detailContent .detail-price{font-size:23px}#detailContent .detail-info{padding:10px;margin:9px 0}#detailContent .detail-info p{margin:5px 0;font-size:13px}#detailContent .detail-text{font-size:14px;line-height:1.55}#detailPage .page-head h2{font-size:17px}
+}
+
+/* 5.20 Modern — միայն հայտարարության մանրամասների չափերի կարգավորում */
+#detailContent{padding:22px}
+#detailContent .detail-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
+#detailContent .detail-main-image{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:560px;object-fit:contain;border-radius:16px;background:#edf2fa}
+#detailContent .thumbs{display:flex;gap:10px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+#detailContent .thumbs img{flex:0 0 88px;width:88px;height:72px;object-fit:contain;border-radius:10px;background:#edf2fa;border:2px solid transparent}
+#detailContent .thumbs img.selected{border-color:var(--blue)}
+#detailContent .detail-price{font-size:29px;line-height:1.25;font-weight:900;margin-bottom:10px}
+#detailContent h2{font-size:24px;line-height:1.35;margin:8px 0 16px}
+#detailContent .detail-info{padding:17px;margin:14px 0;border-radius:15px}
+#detailContent .detail-info p{font-size:15px;line-height:1.6;margin:9px 0}
+#detailContent h3{font-size:18px}
+#detailContent .detail-text{font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+#detailContent .btn{min-height:44px}
+
+@media(max-width:800px){
+#detailContent .detail-layout{grid-template-columns:1fr;gap:18px}
+#detailContent .detail-main-image{max-height:480px}
+}
+
+@media(max-width:560px){
+#detailContent.card{padding:15px}
+#detailContent .detail-layout{gap:15px}
+#detailContent .detail-main-image{aspect-ratio:4/3;max-height:340px}
+#detailContent .thumbs{gap:7px;margin-top:9px}
+#detailContent .thumbs img{flex-basis:66px;width:66px;height:58px}
+#detailContent .detail-price{font-size:25px}
+#detailContent h2{font-size:20px;margin:7px 0 12px}
+#detailContent .detail-info{padding:12px;margin:10px 0}
+#detailContent .detail-info p{font-size:14px;margin:7px 0}
+#detailContent h3{font-size:16px}
+#detailContent .detail-text{font-size:14px;line-height:1.65}
+#detailContent .btn{padding:11px 13px;font-size:13px}
+#detailPage .page-head h2{font-size:17px}
 }
 </style>
 </head>
@@ -153,7 +202,7 @@ footer{text-align:center;color:#8390a5;font-size:12px;padding:10px 0 28px}
   </div>
  </section>
 </main>
-<footer class="wrap">© 2026 Օգնիր ինձ • Հայաստանի հայտարարությունների հարթակ • 5.18 Modern</footer>
+<footer class="wrap">© 2026 Օգնիր ինձ • Հայաստանի հայտարարությունների հարթակ • 5.20 Modern</footer>
 <div id="authModal" class="modal-back hidden">
  <div class="modal">
   <div class="close-row"><h3 id="authTitle">Մուտք գործել</h3><button class="btn btn-outline btn-small" onclick="closeAuth()">✕</button></div>
@@ -173,9 +222,7 @@ footer{text-align:center;color:#8390a5;font-size:12px;padding:10px 0 28px}
   <button class="btn btn-primary" style="width:100%" onclick="sendContactMessage()">Ուղարկել</button>
  </div>
 </div>
-<div id="toast" class="toast hidden"></div>
-
-<script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+<div id="toast" class="toast hidden"></div><script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, updateProfile, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, serverTimestamp, getDoc, setDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -1082,4 +1129,4 @@ $("adImages").addEventListener("change",()=>{
 
 </script>
 </body>
-     </html>
+</html>
