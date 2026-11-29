@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hy">
 <head>
@@ -5,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b63">
 <meta name="description" content="Օգնիր ինձ՝ Հայաստանի հայտարարությունների, աշխատանքի և ծառայությունների հարթակ։">
-<title>Օգնիր ինձ 5.21 Modern — ամբողջական տարբերակ</title>
+<title>Օգնիր ինձ 5.22 Modern — ամբողջական տարբերակ</title>
 <style>
 :root{--navy:#102b63;--blue:#2563eb;--sky:#eaf2ff;--ink:#17233d;--muted:#68758d;--line:#e5eaf3;--bg:#f4f7fc;--white:#fff;--green:#159b68;--red:#d94747;--shadow:0 12px 34px rgba(24,52,103,.09);--radius:20px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eaf1fb url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85") center/cover fixed;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;position:relative}body:before{content:"";position:fixed;inset:0;background:linear-gradient(135deg,rgba(239,245,255,.88),rgba(224,235,252,.78));z-index:-1;pointer-events:none}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit}.hidden{display:none!important}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}
@@ -33,56 +34,108 @@ main{padding:22px 0 48px}.card{background:rgba(255,255,255,.94);backdrop-filter:
 .ad-author img{background:#edf2fa;border:1px solid #e3eaf5}
 .author-fallback{display:grid;place-items:center;background:#eaf2ff;color:#194d9e;font-size:16px}
 .empty{padding:28px;text-align:center;color:var(--muted);background:#f8faff;border:1px dashed #d7dfec;border-radius:15px}
-.page-head{display:flex;align-items:center;gap:12px;margin-bottom:15px}.page-head h2{margin:0;font-size:21px}.detail-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.detail-main-image{width:100%;height:320px;object-fit:cover;border-radius:16px;background:#edf2fa}.thumbs{display:flex;gap:8px;overflow:auto;margin-top:9px}.thumbs img{width:72px;height:62px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent}.thumbs img.selected{border-color:var(--blue)}.detail-price{font-size:27px;font-weight:900;color:#1554b8}.detail-text{white-space:pre-wrap;line-height:1.7;color:#46536a}.detail-info{background:#f7f9fd;border-radius:15px;padding:14px;margin:12px 0}.detail-info p{margin:7px 0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .full{grid-column:1/-1}.label{font-size:13px;font-weight:750;display:block;margin:0 0 6px}.file-note{font-size:12px;color:var(--muted);margin-top:5px}.preview-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.preview-row img{width:75px;height:70px;object-fit:cover;border-radius:10px}
+.page-head{display:flex;align-items:center;gap:12px;margin-bottom:15px}.page-head h2{margin:0;font-size:21px}
+.detail-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.detail-main-image{width:100%;height:320px;object-fit:cover;border-radius:16px;background:#edf2fa}.thumbs{display:flex;gap:8px;overflow:auto;margin-top:9px}.thumbs img{width:72px;height:62px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent}.thumbs img.selected{border-color:var(--blue)}.detail-price{font-size:27px;font-weight:900;color:#1554b8}.detail-text{white-space:pre-wrap;line-height:1.7;color:#46536a}.detail-info{background:#f7f9fd;border-radius:15px;padding:14px;margin:12px 0}.detail-info p{margin:7px 0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .full{grid-column:1/-1}.label{font-size:13px;font-weight:750;display:block;margin:0 0 6px}.file-note{font-size:12px;color:var(--muted);margin-top:5px}.preview-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.preview-row img{width:75px;height:70px;object-fit:cover;border-radius:10px}
 .auth-row{display:flex;gap:9px;flex-wrap:wrap}.message-item{border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0;background:#fff}.message-item.unread{border-left:4px solid var(--blue);background:#f7faff}.message-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#eaf2ff;color:#194d9e;font-size:11px;font-weight:800}.badge.unread{background:#fff0d9;color:#965b00}
 footer{text-align:center;color:#8390a5;font-size:12px;padding:10px 0 28px}
 .modal-back{position:fixed;inset:0;background:#0b1838a8;z-index:20;display:grid;place-items:center;padding:16px}.modal{background:rgba(255,255,255,.98);backdrop-filter:blur(14px);border-radius:20px;padding:20px;width:min(440px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 70px #0003}.modal h3{margin:0 0 14px}.modal .field{margin-bottom:10px}.close-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14264a;color:#fff;padding:12px 17px;border-radius:12px;z-index:50;box-shadow:var(--shadow);max-width:90%;text-align:center}
 
-/* Հայտարարությունների քարտերի նկարների ցուցադրումը՝ պահպանված 5.19-ից */
+/* Հայտարարությունների քարտերի նկարների ցուցադրումը */
 .ad-img{height:auto!important;aspect-ratio:4/3;background:#edf2fa}
 .ad-img img{width:100%;height:100%;object-fit:contain;display:block}
 
-@media(max-width:800px){.hero{grid-template-columns:1fr;gap:18px}.hero-visual{height:220px}.ads-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-layout{grid-template-columns:1fr}.detail-main-image{height:270px}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:18px}.hero-visual{height:220px}.ads-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
-.wrap{width:min(100% - 20px,1120px)}header{padding-top:13px}.brand{font-size:19px}.hero{padding-top:22px;gap:15px}.hero-visual{height:185px;border-radius:19px}.hero-stamp{left:10px;bottom:10px;padding:8px 11px;font-size:12px}.main-actions{grid-template-columns:1fr}.action-card{min-height:80px}.grid-cats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.ads-grid{grid-template-columns:1fr 1fr;gap:9px}.ad-img{height:130px}.ad-body{padding:10px}.ad-title{font-size:14px}.price{font-size:16px}.card{padding:14px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.detail-main-image{height:230px}
+.wrap{width:min(100% - 20px,1120px)}header{padding-top:13px}.brand{font-size:19px}.hero{padding-top:22px;gap:15px}.hero-visual{height:185px;border-radius:19px}.hero-stamp{left:10px;bottom:10px;padding:8px 11px;font-size:12px}.main-actions{grid-template-columns:1fr}.action-card{min-height:80px}.grid-cats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.ads-grid{grid-template-columns:1fr 1fr;gap:9px}.ad-img{height:130px}.ad-body{padding:10px}.ad-title{font-size:14px}.price{font-size:16px}.card{padding:14px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}
 .ad-author{font-size:11px;margin-top:8px;padding-top:7px}.ad-author img,.author-fallback{width:28px;height:28px;flex-basis:28px}
 }
 
-/* 5.21 Modern — հայտարարության մանրամասների հարմարավետ չափեր */
+/* 5.22 Modern — նկարները իրար տակ, հայտարարության տվյալները՝ ներքևում */
 #detailContent{padding:24px}
-#detailContent .detail-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:26px;align-items:start}
-#detailContent .detail-main-image{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:620px;object-fit:contain;border-radius:18px;background:#edf2fa}
-#detailContent .thumbs{display:flex;gap:10px;overflow-x:auto;margin-top:12px;padding-bottom:5px}
-#detailContent .thumbs img{flex:0 0 82px;width:82px;height:70px;object-fit:contain;border-radius:11px;background:#edf2fa;border:2px solid transparent}
-#detailContent .thumbs img.selected{border-color:var(--blue)}
-#detailContent .detail-price{font-size:31px;line-height:1.3;font-weight:900;margin-bottom:12px}
-#detailContent h2{font-size:26px;line-height:1.4;margin:9px 0 17px;overflow-wrap:anywhere}
-#detailContent .detail-info{padding:18px;margin:15px 0;border-radius:16px}
-#detailContent .detail-info p{font-size:16px;line-height:1.65;margin:10px 0}
-#detailContent h3{font-size:19px;margin-top:18px}
-#detailContent .detail-text{font-size:17px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
-#detailContent .btn{min-height:48px;padding:12px 17px}
-#detailContent .empty{min-height:220px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:#edf2fa}
-
-@media(max-width:800px){
-#detailContent .detail-layout{grid-template-columns:1fr;gap:20px}
-#detailContent .detail-main-image{max-height:500px}
+#detailContent .detail-layout{
+ display:flex;
+ flex-direction:column;
+ gap:24px;
 }
-
+#detailContent .detail-gallery{
+ display:flex;
+ flex-direction:column;
+ gap:14px;
+ width:100%;
+}
+#detailContent .detail-gallery img{
+ display:block;
+ width:100%;
+ height:auto;
+ aspect-ratio:4/3;
+ max-height:620px;
+ object-fit:contain;
+ border-radius:18px;
+ background:#edf2fa;
+}
+#detailContent .detail-price{
+ font-size:31px;
+ line-height:1.3;
+ font-weight:900;
+ margin-bottom:12px;
+}
+#detailContent h2{
+ font-size:26px;
+ line-height:1.4;
+ margin:9px 0 17px;
+ overflow-wrap:anywhere;
+}
+#detailContent .detail-info{
+ padding:18px;
+ margin:15px 0;
+ border-radius:16px;
+ background:#f7f9fd;
+}
+#detailContent .detail-info p{
+ font-size:16px;
+ line-height:1.65;
+ margin:10px 0;
+}
+#detailContent h3{font-size:19px;margin-top:18px}
+#detailContent .detail-text{
+ font-size:17px;
+ line-height:1.8;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+#detailContent .btn{
+ min-height:48px;
+ padding:12px 17px;
+}
+#detailContent .empty{
+ min-height:220px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:16px;
+ background:#edf2fa;
+}
 @media(max-width:560px){
-#detailContent.card{padding:17px}
-#detailContent .detail-layout{gap:17px}
-#detailContent .detail-main-image{aspect-ratio:4/3;max-height:390px}
-#detailContent .thumbs{gap:8px;margin-top:10px}
-#detailContent .thumbs img{flex-basis:70px;width:70px;height:60px}
-#detailContent .detail-price{font-size:29px}
-#detailContent h2{font-size:23px;margin:8px 0 14px}
-#detailContent .detail-info{padding:14px;margin:12px 0}
-#detailContent .detail-info p{font-size:15px;line-height:1.65;margin:8px 0}
-#detailContent h3{font-size:18px}
-#detailContent .detail-text{font-size:16px;line-height:1.75}
-#detailContent .btn{flex:1 1 145px;min-height:48px;padding:12px 14px;font-size:14px}
-#detailPage .page-head h2{font-size:18px}
+ #detailContent.card{padding:17px}
+ #detailContent .detail-layout{gap:18px}
+ #detailContent .detail-gallery{gap:11px}
+ #detailContent .detail-gallery img{
+  aspect-ratio:4/3;
+  max-height:390px;
+ }
+ #detailContent .detail-price{font-size:29px}
+ #detailContent h2{font-size:23px;margin:8px 0 14px}
+ #detailContent .detail-info{padding:14px;margin:12px 0}
+ #detailContent .detail-info p{font-size:15px;line-height:1.65;margin:8px 0}
+ #detailContent h3{font-size:18px}
+ #detailContent .detail-text{font-size:16px;line-height:1.75}
+ #detailContent .btn{
+  flex:1 1 145px;
+  min-height:48px;
+  padding:12px 14px;
+  font-size:14px;
+ }
+ #detailPage .page-head h2{font-size:18px}
 }
 </style>
 </head>
@@ -194,7 +247,7 @@ footer{text-align:center;color:#8390a5;font-size:12px;padding:10px 0 28px}
   </div>
  </section>
 </main>
-<footer class="wrap">© 2026 Օգնիր ինձ • Հայաստանի հայտարարությունների հարթակ • 5.21 Modern</footer>
+<footer class="wrap">© 2026 Օգնիր ինձ • Հայաստանի հայտարարությունների հարթակ • 5.22 Modern</footer>
 <div id="authModal" class="modal-back hidden">
  <div class="modal">
   <div class="close-row"><h3 id="authTitle">Մուտք գործել</h3><button class="btn btn-outline btn-small" onclick="closeAuth()">✕</button></div>
@@ -503,6 +556,7 @@ window.openAdDetails=async id=>{
  countUniqueView(id);
 };
 
+/* 5.22 Modern — հայտարարության մանրամասների նոր դասավորություն */
 function renderDetail(a){
  $("detailContent").dataset.adId=a.id;
 
@@ -512,45 +566,62 @@ function renderDetail(a){
 
  if(!imgs.length&&a.imageUrl)imgs.push({url:a.imageUrl});
 
- const first=imgs[0]?.url||"";
  const mine=currentUser&&(a.ownerId===currentUser.uid||a.ownerUid===currentUser.uid);
 
  $("detailContent").innerHTML=`
   <div class="detail-layout">
-   <div>
-    ${first?`
-     <img id="detailMainImage"
-      class="detail-main-image"
-      src="${escapeHtml(first)}"
-      alt="${escapeHtml(a.title||"Հայտարարության նկար")}">
-    `:'<div class="empty" style="height:190px">Նկար չի ավելացվել</div>'}
-    <div class="thumbs">
-     ${imgs.map((x,i)=>`
-      <img class="${i===0?"selected":""}"
-       src="${escapeHtml(x.url)}"
-       onclick="selectDetailImage(this,'${escapeHtml(x.url)}')">
-     `).join("")}
-    </div>
+
+   <div class="detail-gallery">
+    ${imgs.length
+     ?imgs.map(x=>`
+       <img
+        src="${escapeHtml(x.url)}"
+        alt="${escapeHtml(a.title||"Հայտարարության նկար")}"
+        loading="lazy">
+      `).join("")
+     :'<div class="empty">Նկար չի ավելացվել</div>'
+    }
    </div>
-   <div>
-    <div class="detail-price">${escapeHtml(a.price||"Գինը՝ պայմանագրային")}</div>
-    <h2 style="margin:8px 0 12px">${escapeHtml(a.title||"")}</h2>
+
+   <div class="detail-description">
+    <div class="detail-price">
+     ${escapeHtml(a.price||"Գինը՝ պայմանագրային")}
+    </div>
+
+    <h2>${escapeHtml(a.title||"")}</h2>
+
     <div class="detail-info">
      <p>📂 <b>Բաժին՝</b> ${escapeHtml(a.category||"Չնշված")}</p>
      <p>👁 <b>Դիտումներ՝</b> ${Number(a.views||0)}</p>
      ${a.phone?`<p>☎ <b>Հեռախոս՝</b> ${escapeHtml(a.phone)}</p>`:""}
     </div>
-    <h3 style="margin:12px 0 7px">Նկարագրություն</h3>
-    <div class="detail-text">${escapeHtml(a.description||"Նկարագրություն չկա")}</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-     <button class="btn btn-primary" onclick="contactOwner('${a.id}')">Կապ հաստատել</button>
-     <button class="btn btn-outline" onclick="toggleFavorite('${a.id}');renderDetail(publishedAds.find(x=>x.id==='${a.id}'))">${favorites.has(a.id)?"♥ Ընտրված է":"♡ Ընտրել"}</button>
+
+    <h3>Նկարագրություն</h3>
+
+    <div class="detail-text">
+     ${escapeHtml(a.description||"Նկարագրություն չկա")}
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+     <button class="btn btn-primary" onclick="contactOwner('${a.id}')">
+      Կապ հաստատել
+     </button>
+
+     <button class="btn btn-outline" onclick="toggleFavorite('${a.id}');renderDetail(publishedAds.find(x=>x.id==='${a.id}'))">
+      ${favorites.has(a.id)?"♥ Ընտրված է":"♡ Ընտրել"}
+     </button>
+
      ${mine?`
-      <button class="btn btn-soft" onclick="editAd('${a.id}')">Խմբագրել</button>
-      <button class="btn btn-danger" onclick="deleteAd('${a.id}')">Ջնջել</button>
+      <button class="btn btn-soft" onclick="editAd('${a.id}')">
+       Խմբագրել
+      </button>
+      <button class="btn btn-danger" onclick="deleteAd('${a.id}')">
+       Ջնջել
+      </button>
      `:""}
     </div>
    </div>
+
   </div>
  `;
 }
@@ -936,10 +1007,13 @@ listenAds();
 
 $("adImages").addEventListener("change",()=>{
  const files=[...$("adImages").files];
+
  $("imagePreview").innerHTML=files.slice(0,10)
   .map(f=>`<img src="${URL.createObjectURL(f)}">`)
   .join("");
 });
+
 </script>
 </body>
 </html>
+
